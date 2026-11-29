@@ -1,0 +1,39 @@
+# Sample engagement: Fernhill (Team plan, a seller role)
+
+> **All names, people and figures in this folder are invented.** Fernhill is a fictional company, and so is every buyer named in the notes. Copy the structure for a real customer, not the content.
+
+Fernhill is an invented company of 40 people that sells operations analytics software to mid-sized firms. It runs Claude **Team** (12 seats), signs in with Google Workspace (no SSO, no SCIM), and manages no devices. Its sales team keeps deals in HubSpot, and some account executives also keep a Google Sheet of deals not yet in HubSpot. Mail and meetings are in Gmail and Google Calendar, and the team talks in Slack. Its data is internal or confidential only: no PHI, no MNPI, no walls.
+
+## What this sample proves
+
+The seller path: the first role is the **account executive**, and the work picked is keeping the pipeline true (the morning review, updating the record after a buyer writes, the Thursday forecast list), with the buyer follow-up kept out of the pilot. It is the Assess phase of a worked engagement, written as raw input first (discovery, then three sets of interview notes), with the card filled only from those notes. The same invented company is the world of a seller demo kept outside this repo, so the deals the interviewees name (Ostrander Labs, open; Gorsehaven Partners, lost) are deals in that world. The notes are dated the week before that demo's filmed days: on film, Assess comes first and the calendar is compressed. No interviewee names a deal the demo later surfaces as a surprise.
+
+`cli.py validate` prints `Completeness: 100% (102 of 102 required fields answered or default)` and `Valid.`. `cli.py all` exits 0 with no blocker and 20 warnings, which the dashboard lists.
+
+Discovery was one call with the operations lead, who also runs IT. The sponsor, the COO, joined for section A and stated the six-month goal: the forecast the sales director gives her is the forecast they close, and the account executives spend their mornings selling, not updating records. The sales director joined for sections A and F. The role is 5 account executives, with 2 in the pilot. The answers are in [discovery.md](discovery.md).
+
+The figures are illustrative. The four tasks add up to 7 hours a week for each account executive (5 x 30 + 15 x 6 + 1 x 60 + 6 x 20 = 420 minutes); nothing here was measured.
+
+| File | What it is | Status |
+|---|---|---|
+| [discovery.md](discovery.md) | The discovery answers, A1 to G4, all answered | Done |
+| [customer-profile.json](customer-profile.json) | The customer profile: plan, identity, devices, compliance, systems, governance | Done |
+| [personas/account-executive/card.json](personas/account-executive/card.json) | The persona card: role, voice, two features, four tasks S1 to S4 | Done; validates at 100% |
+| [personas/account-executive/interviews/2026-11-24-account-executive.md](personas/account-executive/interviews/2026-11-24-account-executive.md) | Interview notes: an account executive (S1, S2, S4) | Done |
+| [personas/account-executive/interviews/2026-11-25-account-executive-b.md](personas/account-executive/interviews/2026-11-25-account-executive-b.md) | Interview notes: a second account executive (S3) | Done |
+| [personas/account-executive/interviews/2026-11-25-sales-director.md](personas/account-executive/interviews/2026-11-25-sales-director.md) | Follow-up notes: the sales director (S1, S2, S3) | Done |
+
+The four files below are generated from the card; none is written by hand. Regenerate them with:
+
+```
+python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py all engagements/sample-fernhill/personas/account-executive --date 2026-11-29
+```
+
+| File | What it is | Person or command |
+|---|---|---|
+| [personas/account-executive/levelled.json](personas/account-executive/levelled.json) | The levelled plan: each task's decisions with rule, cite and reason, plus warnings | Command |
+| [personas/account-executive/backlog.json](personas/account-executive/backlog.json) | The generated backlog; a person edits only a task's `status` | Command |
+| [personas/account-executive/backlog.md](personas/account-executive/backlog.md) | The same backlog, readable | Command |
+| [personas/account-executive/dashboard.html](personas/account-executive/dashboard.html) | One self-contained status page | Command |
+
+Not here yet: no `build/` folder, no evals run and no package. The sales director's own work (rolling the team's lists into one forecast) is a second persona, later.

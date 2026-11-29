@@ -8,7 +8,7 @@ A partner playbook and starter kit for delivering role-based digital twins: comp
 - How engagements run (phases, discovery, stakeholders, stories): [docs/playbook/](docs/playbook/README.md).
 - What we build with (marketplace, plugins, templates, settings, runbooks): [starter-kit/README.md](starter-kit/README.md). Start there.
 - The persona-card workflow (interview notes to persona card, levelled plan, backlog and dashboard). Partner-only. Design of record: [partner-kit/docs/design.md](partner-kit/docs/design.md). Start at [partner-kit/README.md](partner-kit/README.md).
-- Worked examples of an engagement, both fictional: [engagements/README.md](engagements/README.md) names `sample-pe` and `sample-team-cs`.
+- Worked examples of an engagement, all fictional: [engagements/README.md](engagements/README.md) names `sample-pe`, `sample-team-cs` and `sample-fernhill`.
 - Task cards: [agents/tasks/](agents/tasks/README.md), one file per task.
 
 ## Rules

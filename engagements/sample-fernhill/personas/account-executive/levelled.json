@@ -1,0 +1,965 @@
+{
+  "levelled_version": 1,
+  "customer": "fernhill",
+  "persona": "account-executive",
+  "source": {
+    "card_sha256": "41d365ae9f873f8192fb31f74866b2c4e3b8f24f20ea88e523b192a3657d196a",
+    "profile_sha256": "147fefd394072885bd685237396b450608e45ef9d6d1632ceebd5c57c114deb2",
+    "rules_version": 1,
+    "pack": "b2b-software"
+  },
+  "persona_plan": {
+    "plugin_name": {
+      "value": "twin-account-executive",
+      "rule": null,
+      "cite": "starter-kit/templates/role-plugin/README.md#steps",
+      "reason": "The card leaves role.plugin_name empty, so the engine uses the persona id as the role in twin-<role> (design 4.2).",
+      "unverified": false,
+      "basis": "our-recommendation",
+      "overridden": null
+    },
+    "distribution": {
+      "value": "everyone",
+      "rule": "distribution-everyone",
+      "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+      "reason": "On Team an Owner shares skills and plugins to everyone; group targeting needs Enterprise.",
+      "unverified": false,
+      "basis": "compendium",
+      "overridden": null
+    },
+    "settings_baseline": {
+      "value": null,
+      "rule": "persona-baseline-unmanaged-none",
+      "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+      "reason": "Claude.ai on the web with no device management takes no managed settings file, so there is no baseline.",
+      "unverified": false,
+      "basis": "compendium",
+      "overridden": null
+    },
+    "starting_points": [
+      {
+        "kind": "plugin",
+        "name": "customer-support",
+        "where": "knowledge-work-plugins",
+        "use": "start-from",
+        "cite": "docs/compendium/18-customer-success.md#whats-in-customer-support",
+        "unverified": false
+      },
+      {
+        "kind": "skill",
+        "name": "customer-escalation",
+        "where": "knowledge-work-plugins: customer-support",
+        "use": "start-from",
+        "cite": "docs/compendium/18-customer-success.md#whats-in-customer-support",
+        "unverified": false
+      },
+      {
+        "kind": "skill",
+        "name": "draft-response",
+        "where": "knowledge-work-plugins: customer-support",
+        "use": "start-from",
+        "cite": "docs/compendium/18-customer-success.md#whats-in-customer-support",
+        "unverified": false
+      },
+      {
+        "kind": "skill",
+        "name": "customer-research",
+        "where": "knowledge-work-plugins: customer-support",
+        "use": "start-from",
+        "cite": "docs/compendium/18-customer-success.md#whats-in-customer-support",
+        "unverified": false
+      },
+      {
+        "kind": "plugin",
+        "name": "sales",
+        "where": "knowledge-work-plugins",
+        "use": "reference",
+        "cite": "docs/compendium/18-customer-success.md#the-short-answer",
+        "unverified": false
+      }
+    ]
+  },
+  "tasks": {
+    "S1": {
+      "runtime": {
+        "value": "claude-code-scheduled-task",
+        "rule": "runtime-own-schedule-claude-code",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "reason": "It is one person's own recurring task, done as them, so it is a Claude Code scheduled task.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "identity": {
+        "value": "user",
+        "rule": "identity-scheduled-task-user",
+        "cite": "docs/compendium/05-decision-matrix.md#the-options",
+        "reason": "A Claude Code scheduled task appears as the user, with all their connectors.",
+        "unverified": false,
+        "basis": "compendium",
+        "overridden": null
+      },
+      "autonomy": {
+        "start": {
+          "value": 1,
+          "rule": "autonomy-start-draft",
+          "cite": "docs/compendium/06-autonomy.md#the-trade-off-in-one-line",
+          "reason": "Every task starts at level 1 and earns each level with evidence from evals.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "ceiling": {
+          "value": 4,
+          "rule": "ceiling-unattended",
+          "cite": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level",
+          "reason": "No rule on page 06 caps this task lower, so it may rise to unattended level 4 once evals support it.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        }
+      },
+      "data_controls": {
+        "settings_baseline": {
+          "value": null,
+          "rule": "baseline-unmanaged-none",
+          "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+          "reason": "With no device management the twin lives in claude.ai on the web, which has no managed settings file.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "web_tools": {
+          "value": "on",
+          "rule": "web-tools-on",
+          "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+          "reason": "Web tools are allowed for this data class.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "surfaces": {
+          "value": [
+            "claude-ai"
+          ],
+          "rule": "surfaces-confidential-unmanaged-web",
+          "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+          "reason": "Confidential data on an unmanaged device is for claude.ai on the web only.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "retention": {
+          "value": "standard",
+          "rule": "retention-profile",
+          "cite": "docs/compendium/10-sensitive-data.md#other-controls",
+          "reason": "Retention passes the customer's own compliance.retention setting through; our choice, as the page states no rule for it. Warnings say where that setting falls short for the task.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        }
+      },
+      "connectors": [
+        {
+          "system": "hubspot",
+          "access": "read",
+          "identity": "user",
+          "how": "The HubSpot directory connector (mcp.hubspot.com/anthropic); an Owner adds it on Team and Enterprise. Super Admins and users with App Marketplace access permissions can connect it without prior app approval; for all other users a Super Admin approves it first and, while approving, selects the data permissions it may reach and who in the account can install it. With HubSpot's Sensitive Data settings on, a Super Admin can grant the connector read-only access to Sensitive Data properties and engagements during installation or reauthentication, and the user also needs the matching CRM object or property-level permissions. HubSpot recommends setting write tools to Needs approval.",
+          "runbook": "starter-kit/runbooks/hubspot-connector.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": false
+        },
+        {
+          "system": "google-sheets",
+          "access": "read",
+          "identity": "user",
+          "how": "The Google Drive directory connector, built and run by Google; an Owner adds it first on Team and Enterprise. It searches, reads and creates files, with about a 10 MB export cap; the help-center article adds sharing, moving and trashing files, and the listing names share_file, trash_file, update_file and copy_file, so (our recommendation) set each of those tools to Blocked or Needs approval. Shared-drive support is unverified. Google's Workspace MCP servers (developer preview) include a Sheets server that edits values and formulas.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "gmail",
+          "access": "read",
+          "identity": "user",
+          "how": "The Gmail directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name send, reply and forward tools, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "google-calendar",
+          "access": "read",
+          "identity": "user",
+          "how": "The Google Calendar directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name tools that create, update and delete events, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        }
+      ],
+      "memory": {
+        "value": "off",
+        "rule": "memory-off-untrusted-input",
+        "cite": "docs/compendium/02-persona.md#memory",
+        "reason": "The task reads untrusted input. Memory on claude.ai is one org-wide switch, so a per-task 'off' is a build instruction, not a setting: the task's skill writes nothing to memory, and only controlled steps write it. Our choice, from page 02's advice on memory poisoning.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "plan_fit": {
+        "value": "ok-with-limits",
+        "rule": "plan-fit-confidential-lower-audit",
+        "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+        "reason": "Confidential data is acceptable on Team only where the audit need is lower, so the fit has limits.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      }
+    },
+    "S2": {
+      "runtime": {
+        "value": "client-skill",
+        "rule": "runtime-person-client-skill",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "reason": "A person starts the task in a conversation and reviews the result, so it is a client skill.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "identity": {
+        "value": "user",
+        "rule": "identity-client-user",
+        "cite": "docs/compendium/05-decision-matrix.md#the-options",
+        "reason": "A client skill runs as the signed-in user: their own permissions, with connectors each person signs in to. A connector whose page-11 row says otherwise (Intercom acts as the admin who authorized it; Dynamics uses a custom Entra app) is listed in connectors[], where its identity is checked against that row.",
+        "unverified": false,
+        "basis": "compendium",
+        "overridden": null
+      },
+      "autonomy": {
+        "start": {
+          "value": 1,
+          "rule": "autonomy-start-draft",
+          "cite": "docs/compendium/06-autonomy.md#the-trade-off-in-one-line",
+          "reason": "Every task starts at level 1 and earns each level with evidence from evals.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "ceiling": {
+          "value": 3,
+          "rule": "ceiling-person-started",
+          "cite": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level",
+          "reason": "No rule on page 06 caps this task lower, so it may rise to level 3 once evals support it; a person starts it, so not to unattended level 4.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        }
+      },
+      "data_controls": {
+        "settings_baseline": {
+          "value": null,
+          "rule": "baseline-unmanaged-none",
+          "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+          "reason": "With no device management the twin lives in claude.ai on the web, which has no managed settings file.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "web_tools": {
+          "value": "on",
+          "rule": "web-tools-on",
+          "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+          "reason": "Web tools are allowed for this data class.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "surfaces": {
+          "value": [
+            "claude-ai"
+          ],
+          "rule": "surfaces-confidential-unmanaged-web",
+          "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+          "reason": "Confidential data on an unmanaged device is for claude.ai on the web only.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "retention": {
+          "value": "standard",
+          "rule": "retention-profile",
+          "cite": "docs/compendium/10-sensitive-data.md#other-controls",
+          "reason": "Retention passes the customer's own compliance.retention setting through; our choice, as the page states no rule for it. Warnings say where that setting falls short for the task.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        }
+      },
+      "connectors": [
+        {
+          "system": "gmail",
+          "access": "read",
+          "identity": "user",
+          "how": "The Gmail directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name send, reply and forward tools, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "google-calendar",
+          "access": "read",
+          "identity": "user",
+          "how": "The Google Calendar directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name tools that create, update and delete events, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "hubspot",
+          "access": "write",
+          "identity": "user",
+          "how": "The HubSpot directory connector (mcp.hubspot.com/anthropic); an Owner adds it on Team and Enterprise. Super Admins and users with App Marketplace access permissions can connect it without prior app approval; for all other users a Super Admin approves it first and, while approving, selects the data permissions it may reach and who in the account can install it. With HubSpot's Sensitive Data settings on, a Super Admin can grant the connector read-only access to Sensitive Data properties and engagements during installation or reauthentication, and the user also needs the matching CRM object or property-level permissions. HubSpot recommends setting write tools to Needs approval.",
+          "runbook": "starter-kit/runbooks/hubspot-connector.md",
+          "permission": "blocked",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": false
+        },
+        {
+          "system": "google-sheets",
+          "access": "write",
+          "identity": "user",
+          "how": "The Google Drive directory connector, built and run by Google; an Owner adds it first on Team and Enterprise. It searches, reads and creates files, with about a 10 MB export cap; the help-center article adds sharing, moving and trashing files, and the listing names share_file, trash_file, update_file and copy_file, so (our recommendation) set each of those tools to Blocked or Needs approval. Shared-drive support is unverified. Google's Workspace MCP servers (developer preview) include a Sheets server that edits values and formulas.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "blocked",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        }
+      ],
+      "memory": {
+        "value": "off",
+        "rule": "memory-off-untrusted-input",
+        "cite": "docs/compendium/02-persona.md#memory",
+        "reason": "The task reads untrusted input. Memory on claude.ai is one org-wide switch, so a per-task 'off' is a build instruction, not a setting: the task's skill writes nothing to memory, and only controlled steps write it. Our choice, from page 02's advice on memory poisoning.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "plan_fit": {
+        "value": "ok-with-limits",
+        "rule": "plan-fit-confidential-lower-audit",
+        "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+        "reason": "Confidential data is acceptable on Team only where the audit need is lower, so the fit has limits.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      }
+    },
+    "S3": {
+      "runtime": {
+        "value": "claude-code-scheduled-task",
+        "rule": "runtime-own-schedule-claude-code",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "reason": "It is one person's own recurring task, done as them, so it is a Claude Code scheduled task.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "identity": {
+        "value": "user",
+        "rule": "identity-scheduled-task-user",
+        "cite": "docs/compendium/05-decision-matrix.md#the-options",
+        "reason": "A Claude Code scheduled task appears as the user, with all their connectors.",
+        "unverified": false,
+        "basis": "compendium",
+        "overridden": null
+      },
+      "autonomy": {
+        "start": {
+          "value": 1,
+          "rule": "autonomy-start-draft",
+          "cite": "docs/compendium/06-autonomy.md#the-trade-off-in-one-line",
+          "reason": "Every task starts at level 1 and earns each level with evidence from evals.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "ceiling": {
+          "value": 4,
+          "rule": "ceiling-unattended",
+          "cite": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level",
+          "reason": "No rule on page 06 caps this task lower, so it may rise to unattended level 4 once evals support it.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        }
+      },
+      "data_controls": {
+        "settings_baseline": {
+          "value": null,
+          "rule": "baseline-unmanaged-none",
+          "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+          "reason": "With no device management the twin lives in claude.ai on the web, which has no managed settings file.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "web_tools": {
+          "value": "on",
+          "rule": "web-tools-on",
+          "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+          "reason": "Web tools are allowed for this data class.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "surfaces": {
+          "value": [
+            "claude-ai"
+          ],
+          "rule": "surfaces-confidential-unmanaged-web",
+          "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+          "reason": "Confidential data on an unmanaged device is for claude.ai on the web only.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "retention": {
+          "value": "standard",
+          "rule": "retention-profile",
+          "cite": "docs/compendium/10-sensitive-data.md#other-controls",
+          "reason": "Retention passes the customer's own compliance.retention setting through; our choice, as the page states no rule for it. Warnings say where that setting falls short for the task.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        }
+      },
+      "connectors": [
+        {
+          "system": "hubspot",
+          "access": "read",
+          "identity": "user",
+          "how": "The HubSpot directory connector (mcp.hubspot.com/anthropic); an Owner adds it on Team and Enterprise. Super Admins and users with App Marketplace access permissions can connect it without prior app approval; for all other users a Super Admin approves it first and, while approving, selects the data permissions it may reach and who in the account can install it. With HubSpot's Sensitive Data settings on, a Super Admin can grant the connector read-only access to Sensitive Data properties and engagements during installation or reauthentication, and the user also needs the matching CRM object or property-level permissions. HubSpot recommends setting write tools to Needs approval.",
+          "runbook": "starter-kit/runbooks/hubspot-connector.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": false
+        },
+        {
+          "system": "gmail",
+          "access": "read",
+          "identity": "user",
+          "how": "The Gmail directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name send, reply and forward tools, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        }
+      ],
+      "memory": {
+        "value": "off",
+        "rule": "memory-off-untrusted-input",
+        "cite": "docs/compendium/02-persona.md#memory",
+        "reason": "The task reads untrusted input. Memory on claude.ai is one org-wide switch, so a per-task 'off' is a build instruction, not a setting: the task's skill writes nothing to memory, and only controlled steps write it. Our choice, from page 02's advice on memory poisoning.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "plan_fit": {
+        "value": "ok-with-limits",
+        "rule": "plan-fit-confidential-lower-audit",
+        "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+        "reason": "Confidential data is acceptable on Team only where the audit need is lower, so the fit has limits.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      }
+    },
+    "S4": {
+      "runtime": {
+        "value": "client-skill",
+        "rule": "runtime-person-client-skill",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "reason": "A person starts the task in a conversation and reviews the result, so it is a client skill.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "identity": {
+        "value": "user",
+        "rule": "identity-client-user",
+        "cite": "docs/compendium/05-decision-matrix.md#the-options",
+        "reason": "A client skill runs as the signed-in user: their own permissions, with connectors each person signs in to. A connector whose page-11 row says otherwise (Intercom acts as the admin who authorized it; Dynamics uses a custom Entra app) is listed in connectors[], where its identity is checked against that row.",
+        "unverified": false,
+        "basis": "compendium",
+        "overridden": null
+      },
+      "autonomy": {
+        "start": {
+          "value": 1,
+          "rule": "autonomy-start-draft",
+          "cite": "docs/compendium/06-autonomy.md#the-trade-off-in-one-line",
+          "reason": "Every task starts at level 1 and earns each level with evidence from evals.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "ceiling": {
+          "value": 2,
+          "rule": "ceiling-customer-facing",
+          "cite": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level",
+          "reason": "The output reaches someone outside the company, so the task stays at level 1 or 2.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        }
+      },
+      "data_controls": {
+        "settings_baseline": {
+          "value": null,
+          "rule": "baseline-unmanaged-none",
+          "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+          "reason": "With no device management the twin lives in claude.ai on the web, which has no managed settings file.",
+          "unverified": false,
+          "basis": "compendium",
+          "overridden": null
+        },
+        "web_tools": {
+          "value": "on",
+          "rule": "web-tools-on",
+          "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+          "reason": "Web tools are allowed for this data class.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "surfaces": {
+          "value": [
+            "claude-ai"
+          ],
+          "rule": "surfaces-confidential-unmanaged-web",
+          "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+          "reason": "Confidential data on an unmanaged device is for claude.ai on the web only.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        },
+        "retention": {
+          "value": "standard",
+          "rule": "retention-profile",
+          "cite": "docs/compendium/10-sensitive-data.md#other-controls",
+          "reason": "Retention passes the customer's own compliance.retention setting through; our choice, as the page states no rule for it. Warnings say where that setting falls short for the task.",
+          "unverified": false,
+          "basis": "our-recommendation",
+          "overridden": null
+        }
+      },
+      "connectors": [
+        {
+          "system": "google-calendar",
+          "access": "read",
+          "identity": "user",
+          "how": "The Google Calendar directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name tools that create, update and delete events, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "gmail",
+          "access": "write",
+          "identity": "user",
+          "how": "The Gmail directory connector; an Owner or Primary Owner enables it on Team and Enterprise. The sources conflict over its write tools: the help-center article and the listing name send, reply and forward tools, and the connector page says it only reads. Set every write tool to Blocked or Needs approval, and plan the task on reads until the Google Workspace runbook's write test shows the tools in the customer's org.",
+          "runbook": "starter-kit/runbooks/google-workspace-connectors.md",
+          "permission": "blocked",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": true
+        },
+        {
+          "system": "hubspot",
+          "access": "read",
+          "identity": "user",
+          "how": "The HubSpot directory connector (mcp.hubspot.com/anthropic); an Owner adds it on Team and Enterprise. Super Admins and users with App Marketplace access permissions can connect it without prior app approval; for all other users a Super Admin approves it first and, while approving, selects the data permissions it may reach and who in the account can install it. With HubSpot's Sensitive Data settings on, a Super Admin can grant the connector read-only access to Sensitive Data properties and engagements during installation or reauthentication, and the user also needs the matching CRM object or property-level permissions. HubSpot recommends setting write tools to Needs approval.",
+          "runbook": "starter-kit/runbooks/hubspot-connector.md",
+          "permission": "always-allow",
+          "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+          "unverified": false
+        }
+      ],
+      "memory": {
+        "value": "off",
+        "rule": "memory-off-untrusted-input",
+        "cite": "docs/compendium/02-persona.md#memory",
+        "reason": "The task reads untrusted input. Memory on claude.ai is one org-wide switch, so a per-task 'off' is a build instruction, not a setting: the task's skill writes nothing to memory, and only controlled steps write it. Our choice, from page 02's advice on memory poisoning.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "plan_fit": {
+        "value": "ok-with-limits",
+        "rule": "plan-fit-confidential-lower-audit",
+        "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+        "reason": "Confidential data is acceptable on Team only where the audit need is lower, so the fit has limits.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      }
+    }
+  },
+  "tools": [
+    {
+      "system": "hubspot",
+      "use": "read",
+      "tasks": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "permission": {
+        "value": "always-allow",
+        "rule": "permission-read-always-allow",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "Reading is allowed at every level.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S1": "always-allow",
+        "S3": "always-allow",
+        "S4": "always-allow"
+      }
+    },
+    {
+      "system": "google-sheets",
+      "use": "read",
+      "tasks": [
+        "S1"
+      ],
+      "permission": {
+        "value": "always-allow",
+        "rule": "permission-read-always-allow",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "Reading is allowed at every level.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S1": "always-allow"
+      }
+    },
+    {
+      "system": "gmail",
+      "use": "read",
+      "tasks": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "permission": {
+        "value": "always-allow",
+        "rule": "permission-read-always-allow",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "Reading is allowed at every level.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S1": "always-allow",
+        "S2": "always-allow",
+        "S3": "always-allow",
+        "S4": "always-allow"
+      }
+    },
+    {
+      "system": "google-calendar",
+      "use": "read",
+      "tasks": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "permission": {
+        "value": "always-allow",
+        "rule": "permission-read-always-allow",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "Reading is allowed at every level.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S1": "always-allow",
+        "S2": "always-allow",
+        "S4": "always-allow"
+      }
+    },
+    {
+      "system": "hubspot",
+      "use": "write",
+      "tasks": [
+        "S2"
+      ],
+      "permission": {
+        "value": "blocked",
+        "rule": "permission-write-draft-blocked",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "At levels 0 and 1 the twin only drafts, so write tools are Blocked.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S2": "always-allow"
+      }
+    },
+    {
+      "system": "google-sheets",
+      "use": "write",
+      "tasks": [
+        "S2"
+      ],
+      "permission": {
+        "value": "blocked",
+        "rule": "permission-write-draft-blocked",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "At levels 0 and 1 the twin only drafts, so write tools are Blocked.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S2": "always-allow"
+      }
+    },
+    {
+      "system": "hubspot",
+      "use": "update",
+      "tasks": [
+        "S2"
+      ],
+      "permission": {
+        "value": "blocked",
+        "rule": "permission-write-draft-blocked",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "At levels 0 and 1 the twin only drafts, so write tools are Blocked.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S2": "always-allow"
+      }
+    },
+    {
+      "system": "google-sheets",
+      "use": "update",
+      "tasks": [
+        "S2"
+      ],
+      "permission": {
+        "value": "blocked",
+        "rule": "permission-write-draft-blocked",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "At levels 0 and 1 the twin only drafts, so write tools are Blocked.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S2": "always-allow"
+      }
+    },
+    {
+      "system": "gmail",
+      "use": "create",
+      "tasks": [
+        "S4"
+      ],
+      "permission": {
+        "value": "blocked",
+        "rule": "permission-write-draft-blocked",
+        "cite": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation",
+        "reason": "At levels 0 and 1 the twin only drafts, so write tools are Blocked.",
+        "unverified": false,
+        "basis": "our-recommendation",
+        "overridden": null
+      },
+      "wanted": {
+        "S4": "needs-approval"
+      }
+    }
+  ],
+  "blockers": [],
+  "warnings": [
+    {
+      "code": "team-no-group-targeting",
+      "about": "persona",
+      "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+      "unverified": false,
+      "message": "The role plugin is shared to everyone; group targeting needs Enterprise.",
+      "fix": "Keep the role plugin free of anything other roles must not see, or move to Enterprise."
+    },
+    {
+      "code": "team-no-managed-settings",
+      "about": "persona",
+      "cite": "docs/compendium/13-devices.md#team-plan-with-no-device-management",
+      "unverified": false,
+      "message": "Claude.ai on the web with no device management gets no managed settings and no hooks.",
+      "fix": "Put the guardrails in connector tool permissions and skills, and tell the customer what cannot be locked."
+    },
+    {
+      "code": "team-no-governance-log",
+      "about": "persona",
+      "cite": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management",
+      "unverified": false,
+      "message": "The governance log is a Claude Code hook, so a twin on the web has none.",
+      "fix": "Record use from the usage dashboard and the source systems' own audit, and say so in the design."
+    },
+    {
+      "code": "team-no-audit-log",
+      "about": "persona",
+      "cite": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management",
+      "unverified": false,
+      "message": "This plan has no audit log and no Compliance API.",
+      "fix": "Rely on the source systems' own audit logs, or move to Enterprise."
+    },
+    {
+      "code": "confidential-on-team",
+      "about": "persona",
+      "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+      "unverified": false,
+      "message": "Confidential data on Team is acceptable only where the audit need is lower.",
+      "fix": "Confirm with the customer's compliance owner that the lower audit need holds."
+    },
+    {
+      "code": "hubspot-super-admin-approval",
+      "about": "persona",
+      "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+      "unverified": false,
+      "message": "Page 11 says HubSpot Super Admins and users with App Marketplace Access permissions can connect the HubSpot connector without prior approval; for all other users a Super Admin must approve it first, and an Owner adds it on Team and Enterprise.",
+      "fix": "Name the HubSpot Super Admin who approves the connector for the pilot users in the profile's owners (a pilot user who is a Super Admin or has App Marketplace Access permissions needs no approval) and book the approval."
+    },
+    {
+      "code": "memory-poisoning-risk",
+      "about": "S1",
+      "cite": "docs/compendium/02-persona.md#memory",
+      "unverified": false,
+      "message": "The task reads untrusted input while personal memory is wanted. Memory on claude.ai is one org-wide switch, so it cannot be turned off for this task alone: the task's skill must write nothing to memory, and only controlled steps write it.",
+      "fix": "Keep role knowledge in reviewed skills and build the task so it never writes memory; if the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide."
+    },
+    {
+      "code": "confidential-standard-retention",
+      "about": "S1",
+      "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+      "unverified": false,
+      "message": "Page 10 requires custom retention for confidential data, and the profile's retention is standard.",
+      "fix": "On Enterprise, set custom retention for the org. On Team, where custom retention is not offered, record that the customer accepts standard retention, under which, page 10 says, \"otherwise local sessions are kept 6 years\"."
+    },
+    {
+      "code": "claude-code-not-in-role",
+      "about": "S1",
+      "cite": "docs/compendium/05-decision-matrix.md#the-options",
+      "unverified": false,
+      "message": "The runtime is claude-code-scheduled-task, a Claude Code feature, but role.works_in does not include claude-code, so the people in the role may have no Claude Code to run it in; our recommendation.",
+      "fix": "Give the role's users Claude Code (a seat, the install and the managed settings) and add claude-code to role.works_in, or override the task's runtime or surfaces."
+    },
+    {
+      "code": "unmanaged-connectors-read-only",
+      "about": "S2",
+      "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+      "unverified": false,
+      "message": "Confidential data on an unmanaged device calls for read-only connectors, and the task writes; on a mixed fleet this holds for the people on unmanaged devices.",
+      "fix": "Keep the task's write tools Blocked for people on unmanaged devices, or at Needs approval and never Always allow once the customer has accepted the write in writing; or split the role by device."
+    },
+    {
+      "code": "memory-poisoning-risk",
+      "about": "S2",
+      "cite": "docs/compendium/02-persona.md#memory",
+      "unverified": false,
+      "message": "The task reads untrusted input while personal memory is wanted. Memory on claude.ai is one org-wide switch, so it cannot be turned off for this task alone: the task's skill must write nothing to memory, and only controlled steps write it.",
+      "fix": "Keep role knowledge in reviewed skills and build the task so it never writes memory; if the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide."
+    },
+    {
+      "code": "confidential-standard-retention",
+      "about": "S2",
+      "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+      "unverified": false,
+      "message": "Page 10 requires custom retention for confidential data, and the profile's retention is standard.",
+      "fix": "On Enterprise, set custom retention for the org. On Team, where custom retention is not offered, record that the customer accepts standard retention, under which, page 10 says, \"otherwise local sessions are kept 6 years\"."
+    },
+    {
+      "code": "memory-poisoning-risk",
+      "about": "S3",
+      "cite": "docs/compendium/02-persona.md#memory",
+      "unverified": false,
+      "message": "The task reads untrusted input while personal memory is wanted. Memory on claude.ai is one org-wide switch, so it cannot be turned off for this task alone: the task's skill must write nothing to memory, and only controlled steps write it.",
+      "fix": "Keep role knowledge in reviewed skills and build the task so it never writes memory; if the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide."
+    },
+    {
+      "code": "confidential-standard-retention",
+      "about": "S3",
+      "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+      "unverified": false,
+      "message": "Page 10 requires custom retention for confidential data, and the profile's retention is standard.",
+      "fix": "On Enterprise, set custom retention for the org. On Team, where custom retention is not offered, record that the customer accepts standard retention, under which, page 10 says, \"otherwise local sessions are kept 6 years\"."
+    },
+    {
+      "code": "claude-code-not-in-role",
+      "about": "S3",
+      "cite": "docs/compendium/05-decision-matrix.md#the-options",
+      "unverified": false,
+      "message": "The runtime is claude-code-scheduled-task, a Claude Code feature, but role.works_in does not include claude-code, so the people in the role may have no Claude Code to run it in; our recommendation.",
+      "fix": "Give the role's users Claude Code (a seat, the install and the managed settings) and add claude-code to role.works_in, or override the task's runtime or surfaces."
+    },
+    {
+      "code": "high-cost-ceiling-unconfirmed",
+      "about": "S4",
+      "cite": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level",
+      "unverified": false,
+      "message": "The cost of a mistake is high, and page 06 has no rule for cost, so rule ceiling-high-cost-undecided leaves the ceiling to a person. The cap that applies instead is level 2, from rule ceiling-customer-facing, the strictest of the other rules: The output reaches someone outside the company, so the task stays at level 1 or 2. A person confirms this cap, or lowers it with an override on the card.",
+      "fix": "Confirm level 2 with the customer, or record a lower ceiling as an override on the card."
+    },
+    {
+      "code": "unmanaged-connectors-read-only",
+      "about": "S4",
+      "cite": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation",
+      "unverified": false,
+      "message": "Confidential data on an unmanaged device calls for read-only connectors, and the task writes; on a mixed fleet this holds for the people on unmanaged devices.",
+      "fix": "Keep the task's write tools Blocked for people on unmanaged devices, or at Needs approval and never Always allow once the customer has accepted the write in writing; or split the role by device."
+    },
+    {
+      "code": "mail-write-unconfirmed",
+      "about": "S4",
+      "cite": "docs/compendium/11-connectors.md#what-exists-for-our-systems",
+      "unverified": true,
+      "message": "The task sends email or puts an event on a calendar through Gmail or Google Calendar, and the sources conflict over whether those connectors can write. Our recommendation: the plan does not count on their send or event tools, and the task ends in a draft a person sends or books.",
+      "fix": "End the task in a draft a person sends or books. Or run the write test in the Google Workspace runbook in the customer's org and, if it shows the tool, have the business owner and Security decide whether the task may use it at Needs approval."
+    },
+    {
+      "code": "memory-poisoning-risk",
+      "about": "S4",
+      "cite": "docs/compendium/02-persona.md#memory",
+      "unverified": false,
+      "message": "The task reads untrusted input while personal memory is wanted. Memory on claude.ai is one org-wide switch, so it cannot be turned off for this task alone: the task's skill must write nothing to memory, and only controlled steps write it.",
+      "fix": "Keep role knowledge in reviewed skills and build the task so it never writes memory; if the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide."
+    },
+    {
+      "code": "confidential-standard-retention",
+      "about": "S4",
+      "cite": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above",
+      "unverified": false,
+      "message": "Page 10 requires custom retention for confidential data, and the profile's retention is standard.",
+      "fix": "On Enterprise, set custom retention for the org. On Team, where custom retention is not offered, record that the customer accepts standard retention, under which, page 10 says, \"otherwise local sessions are kept 6 years\"."
+    }
+  ],
+  "complete": true
+}

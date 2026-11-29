@@ -1,0 +1,787 @@
+{
+  "card_version": 1,
+  "id": "account-executive",
+  "customer": "fernhill",
+  "role": {
+    "name": "Account executive",
+    "team": "Sales",
+    "headcount": 5,
+    "pilot_users": 2,
+    "works_in": [
+      "desktop"
+    ],
+    "wanted_surfaces": [
+      "slack"
+    ],
+    "device": "unmanaged"
+  },
+  "outcome": {
+    "sponsor_goal": "In 6 months the forecast Rhea gives me is the forecast we close, and the account executives spend their mornings selling, not updating records.",
+    "scorecard_targets": [
+      {
+        "metric": "edit_rate_below_pct",
+        "value": 30
+      },
+      {
+        "metric": "minutes_saved_per_person_per_day",
+        "value": 20
+      }
+    ]
+  },
+  "voice": {
+    "serves": "Rhea Voss, the sales director, who waits on each account executive's forecast every Thursday and takes it to the COO; and, in the end, the account executive's buyers.",
+    "jobs": [
+      "Tell me which deals need me each morning",
+      "Keep the records true after a buyer writes or we meet",
+      "Get my forecast ready",
+      "Follow up after calls"
+    ],
+    "tone": "Short and plain: what changed, what to do about it, and where it was found. No cheerleading.",
+    "norms": [
+      "A next step is a thing with a date, not 'follow up'",
+      "If the buyer didn't say it, it doesn't go in the record",
+      "Say where every fact came from"
+    ],
+    "never": [
+      "Email a buyer as the account executive",
+      "Change the amount on a deal",
+      "Tell a buyer anything the account executive hasn't said"
+    ],
+    "ask_before": [
+      "Changing anything in HubSpot or in the account executive's sheet",
+      "Posting anything in Slack"
+    ],
+    "escalate_to": [
+      "Rhea Voss, the sales director",
+      "Maren Holt, the COO, through Rhea, for big price or contract questions"
+    ]
+  },
+  "features": [
+    {
+      "id": "keeping-the-pipeline-true",
+      "name": "Keeping the pipeline true",
+      "why": "It's where the mornings go, and the sales director's forecast sits on it."
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up",
+      "why": "Buyers judge us on the follow-up."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "S1",
+      "feature": "keeping-the-pipeline-true",
+      "name": "Morning deal review: which deals need me today",
+      "frequency_per_week": 5,
+      "minutes_each": 30,
+      "users": 5,
+      "trigger": "schedule-own",
+      "inputs": [
+        {
+          "system": "hubspot",
+          "objects": "deals, contacts, last activity",
+          "access": "read"
+        },
+        {
+          "system": "google-sheets",
+          "objects": "rows in the account executive's own sheet",
+          "access": "read"
+        },
+        {
+          "system": "gmail",
+          "objects": "threads with buyers",
+          "access": "read"
+        },
+        {
+          "system": "google-calendar",
+          "objects": "meetings with buyers",
+          "access": "read"
+        }
+      ],
+      "output": {
+        "what": "A short list of the deals that need the account executive today: the deal, what changed, what to do",
+        "audience": "self",
+        "destination": "none (the conversation)"
+      },
+      "writes": [],
+      "data_class": "confidential",
+      "cost_of_mistake": {
+        "level": "medium",
+        "what_happens": "The account executive chases the wrong deal, and the one that is slipping goes quiet for another week."
+      },
+      "constraints": [],
+      "wanted_change": "Ideally it would be waiting for me when I open the laptop, without me starting it.",
+      "story_want": "tell me each morning which deals need me today and why, with the email or the meeting it comes from",
+      "story_benefit": "I spend that first half hour selling instead of reading",
+      "reversible": true,
+      "touches_money": false,
+      "reads_untrusted_input": true,
+      "examples": {
+        "good": 2,
+        "bad": 1,
+        "where": "Sam's own doc of pipeline notes (invented)"
+      },
+      "skill_owner": "Rhea Voss",
+      "priority": 1,
+      "in_pilot": true
+    },
+    {
+      "id": "S2",
+      "feature": "keeping-the-pipeline-true",
+      "name": "Update the deal record after a buyer writes or we meet",
+      "frequency_per_week": 15,
+      "minutes_each": 6,
+      "users": 5,
+      "trigger": "person",
+      "inputs": [
+        {
+          "system": "gmail",
+          "objects": "the thread with the buyer",
+          "access": "read"
+        },
+        {
+          "system": "google-calendar",
+          "objects": "the meeting with the buyer",
+          "access": "read"
+        },
+        {
+          "system": "hubspot",
+          "objects": "the deal: next step, close date, stage",
+          "access": "write"
+        },
+        {
+          "system": "google-sheets",
+          "objects": "the deal's row in the account executive's own sheet",
+          "access": "write"
+        }
+      ],
+      "output": {
+        "what": "The deal's next step, close date and, sometimes, stage brought up to date",
+        "audience": "internal",
+        "destination": "The HubSpot deal, or the row in the account executive's own sheet"
+      },
+      "writes": [
+        {
+          "system": "hubspot",
+          "objects": "deal: next step, close date, stage",
+          "action": "update"
+        },
+        {
+          "system": "google-sheets",
+          "objects": "the deal's row: next step, close date, stage",
+          "action": "update"
+        }
+      ],
+      "data_class": "confidential",
+      "cost_of_mistake": {
+        "level": "medium",
+        "what_happens": "A wrong close date puts a deal in the wrong month of the sales director's forecast."
+      },
+      "constraints": [
+        "Never move a close date without telling me why.",
+        "It never changes an amount, and it never moves a deal into commit without the rep saying so."
+      ],
+      "story_want": "suggest the next step and the close date from what the buyer last said, and make the change in HubSpot or my sheet when I say yes",
+      "story_benefit": "Rhea's forecast is right without me spending Friday afternoon cleaning up",
+      "reversible": true,
+      "touches_money": false,
+      "reads_untrusted_input": true,
+      "examples": {
+        "good": 3,
+        "bad": 1,
+        "where": "Rhea's Thursday review notes (invented)"
+      },
+      "skill_owner": "Rhea Voss",
+      "priority": 2,
+      "in_pilot": true
+    },
+    {
+      "id": "S3",
+      "feature": "keeping-the-pipeline-true",
+      "name": "Forecast list for the Thursday pipeline review",
+      "frequency_per_week": 1,
+      "minutes_each": 60,
+      "users": 5,
+      "trigger": "schedule-own",
+      "inputs": [
+        {
+          "system": "hubspot",
+          "objects": "the account executive's deals",
+          "access": "read"
+        },
+        {
+          "system": "gmail",
+          "objects": "threads with buyers",
+          "access": "read"
+        }
+      ],
+      "output": {
+        "what": "Commit and best-case list, one line a deal",
+        "audience": "internal",
+        "destination": "Rhea's Thursday pipeline review"
+      },
+      "writes": [],
+      "data_class": "confidential",
+      "cost_of_mistake": {
+        "level": "medium",
+        "what_happens": "The sales director's number is wrong and she finds out late."
+      },
+      "constraints": [],
+      "story_want": "draft my commit and best-case list with one line on each deal and the evidence for it",
+      "story_benefit": "I walk into Thursday knowing which deals I can defend",
+      "reversible": true,
+      "touches_money": false,
+      "reads_untrusted_input": true,
+      "examples": {
+        "good": 2,
+        "bad": 1,
+        "where": "Rhea's review notes (invented)"
+      },
+      "skill_owner": "Rhea Voss",
+      "priority": 3,
+      "in_pilot": false
+    },
+    {
+      "id": "S4",
+      "feature": "follow-up",
+      "name": "Follow-up email to the buyer after a call",
+      "frequency_per_week": 6,
+      "minutes_each": 20,
+      "users": 5,
+      "trigger": "person",
+      "inputs": [
+        {
+          "system": "google-calendar",
+          "objects": "the meeting",
+          "access": "read"
+        },
+        {
+          "system": "gmail",
+          "objects": "the thread with the buyer",
+          "access": "read"
+        },
+        {
+          "system": "hubspot",
+          "objects": "the deal",
+          "access": "read"
+        }
+      ],
+      "output": {
+        "what": "Draft follow-up email to the buyer",
+        "audience": "external",
+        "destination": "The account executive's Gmail drafts; they check and send it"
+      },
+      "writes": [
+        {
+          "system": "gmail",
+          "objects": "a draft in the account executive's mailbox",
+          "action": "create"
+        }
+      ],
+      "data_class": "confidential",
+      "cost_of_mistake": {
+        "level": "high",
+        "what_happens": "A wrong price or a promise Fernhill can't keep, in front of a buyer."
+      },
+      "constraints": [
+        "I check every number before I send.",
+        "The twin only drafts and I send it myself, always."
+      ],
+      "reversible": true,
+      "touches_money": true,
+      "reads_untrusted_input": true,
+      "examples": {
+        "good": 2,
+        "bad": 1,
+        "where": "Sam's sent mail (invented)"
+      },
+      "skill_owner": "Rhea Voss",
+      "priority": 4,
+      "in_pilot": false
+    }
+  ],
+  "memory": {
+    "personal_memory_wanted": true,
+    "notes": "Remember how each account executive likes the morning list laid out, the deals they have told it to leave alone, last week's commit list, and how they sign off."
+  },
+  "overrides": [],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "question": "Sam wants the morning list (S1) waiting when he opens the laptop, without starting it ('Ideally it would be waiting for me when I open the laptop'). Today he starts it himself every morning. What would run it first thing: a scheduled run on his own machine, or a routine in the cloud?",
+      "blocks": [],
+      "owner": "Idris Kaye",
+      "due": "2026-12-04"
+    },
+    {
+      "id": "OQ-2",
+      "question": "Sam keeps deals in his own sheet that are not in HubSpot yet. Should they move into HubSpot, and when? Until then the twin reads both.",
+      "blocks": [],
+      "owner": "Rhea Voss",
+      "due": "2026-12-11"
+    }
+  ],
+  "provenance": {
+    "role.name": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P1; interviews/2026-11-25-account-executive-b.md#P1"
+    },
+    "role.team": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P1; interviews/2026-11-25-account-executive-b.md#P1"
+    },
+    "role.headcount": {
+      "status": "answered",
+      "source": "discovery.md#A3"
+    },
+    "role.pilot_users": {
+      "status": "answered",
+      "source": "discovery.md#A3"
+    },
+    "role.works_in": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P1; interviews/2026-11-25-account-executive-b.md#P1"
+    },
+    "role.wanted_surfaces": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#P1"
+    },
+    "role.device": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P1; interviews/2026-11-25-account-executive-b.md#P1"
+    },
+    "outcome.sponsor_goal": {
+      "status": "answered",
+      "source": "discovery.md#A1"
+    },
+    "outcome.scorecard_targets.edit_rate_below_pct.value": {
+      "status": "answered",
+      "source": "discovery.md#A1"
+    },
+    "voice.serves": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P2; interviews/2026-11-25-account-executive-b.md#P2"
+    },
+    "voice.jobs": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P3"
+    },
+    "voice.tone": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P4; interviews/2026-11-25-account-executive-b.md#P4"
+    },
+    "voice.norms": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P3; interviews/2026-11-25-account-executive-b.md#P3"
+    },
+    "voice.never": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P5; interviews/2026-11-25-account-executive-b.md#P5"
+    },
+    "voice.ask_before": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P5; interviews/2026-11-25-account-executive-b.md#P5"
+    },
+    "voice.escalate_to": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#P6; interviews/2026-11-25-account-executive-b.md#P6"
+    },
+    "memory.personal_memory_wanted": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F9; interviews/2026-11-25-account-executive-b.md#F9"
+    },
+    "memory.notes": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F9; interviews/2026-11-25-account-executive-b.md#F9"
+    },
+    "tasks.S1.name": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.frequency_per_week": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.minutes_each": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.users": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.in_pilot": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.story_want": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.story_benefit": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S1.trigger": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F5"
+    },
+    "tasks.S1.wanted_change": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F5"
+    },
+    "tasks.S1.inputs[0].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.inputs[1].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.inputs[2].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.inputs[3].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.output.what": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.output.audience": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F6"
+    },
+    "tasks.S1.data_class": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S1.cost_of_mistake.level": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S1.cost_of_mistake.what_happens": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S1.reversible": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S1.touches_money": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S1.reads_untrusted_input": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F8"
+    },
+    "tasks.S1.examples.good": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S1.examples.bad": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S1.skill_owner": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3; interviews/2026-11-25-sales-director.md#F3"
+    },
+    "tasks.S2.name": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.frequency_per_week": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.minutes_each": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.users": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.in_pilot": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.story_want": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.story_benefit": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S2.trigger": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F5"
+    },
+    "tasks.S2.inputs[0].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.inputs[1].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.inputs[2].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.inputs[3].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.output.what": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.output.audience": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F6"
+    },
+    "tasks.S2.output.destination": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2; interviews/2026-11-24-account-executive.md#F6"
+    },
+    "tasks.S2.writes[0].action": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2; interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S2.writes[1].action": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2; interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S2.data_class": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S2.cost_of_mistake.level": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S2.cost_of_mistake.what_happens": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S2.constraints": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4; interviews/2026-11-25-sales-director.md#F7"
+    },
+    "tasks.S2.reversible": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7; interviews/2026-11-25-sales-director.md#F7"
+    },
+    "tasks.S2.touches_money": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7; interviews/2026-11-25-sales-director.md#F7"
+    },
+    "tasks.S2.reads_untrusted_input": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F8"
+    },
+    "tasks.S2.examples.good": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S2.examples.bad": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S2.skill_owner": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S3.name": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.frequency_per_week": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.minutes_each": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.users": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.in_pilot": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.story_want": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.story_benefit": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F1"
+    },
+    "tasks.S3.trigger": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F5"
+    },
+    "tasks.S3.inputs[0].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F2"
+    },
+    "tasks.S3.inputs[1].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F2"
+    },
+    "tasks.S3.output.what": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F2"
+    },
+    "tasks.S3.output.audience": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F6; interviews/2026-11-25-sales-director.md#F6"
+    },
+    "tasks.S3.output.destination": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F2"
+    },
+    "tasks.S3.data_class": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F2"
+    },
+    "tasks.S3.cost_of_mistake.level": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F4"
+    },
+    "tasks.S3.cost_of_mistake.what_happens": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F4"
+    },
+    "tasks.S3.reversible": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F7"
+    },
+    "tasks.S3.touches_money": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F7"
+    },
+    "tasks.S3.reads_untrusted_input": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F8"
+    },
+    "tasks.S3.examples.good": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F3"
+    },
+    "tasks.S3.examples.bad": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F3"
+    },
+    "tasks.S3.skill_owner": {
+      "status": "answered",
+      "source": "interviews/2026-11-25-account-executive-b.md#F3"
+    },
+    "tasks.S4.name": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S4.frequency_per_week": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S4.minutes_each": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S4.users": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S4.in_pilot": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F1"
+    },
+    "tasks.S4.trigger": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F5"
+    },
+    "tasks.S4.inputs[0].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.inputs[1].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.inputs[2].access": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.output.what": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.output.audience": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F6"
+    },
+    "tasks.S4.output.destination": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.writes[0].action": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2; interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S4.data_class": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F2"
+    },
+    "tasks.S4.cost_of_mistake.level": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S4.cost_of_mistake.what_happens": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4"
+    },
+    "tasks.S4.constraints": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F4; interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S4.reversible": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S4.touches_money": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F7"
+    },
+    "tasks.S4.reads_untrusted_input": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F8"
+    },
+    "tasks.S4.examples.good": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S4.examples.bad": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "tasks.S4.skill_owner": {
+      "status": "answered",
+      "source": "interviews/2026-11-24-account-executive.md#F3"
+    },
+    "outcome.scorecard_targets.minutes_saved_per_person_per_day.value": {
+      "status": "answered",
+      "source": "discovery.md#A1"
+    }
+  }
+}

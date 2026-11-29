@@ -1,0 +1,3568 @@
+{
+  "backlog_version": 1,
+  "customer": "fernhill",
+  "persona": "account-executive",
+  "source": {
+    "card_sha256": "41d365ae9f873f8192fb31f74866b2c4e3b8f24f20ea88e523b192a3657d196a",
+    "levelled_sha256": "34441c3cb2a7e8c22bd968e7b82c6a99552a845b719f0f7ce643d3fdec74d2e7",
+    "library_version": 1
+  },
+  "unnamed_roles": [
+    {
+      "role": "security",
+      "tasks": 1,
+      "acting_owner": "Idris Kaye (Operations lead)"
+    },
+    {
+      "role": "source-system-admin",
+      "tasks": 3,
+      "acting_owner": "Idris Kaye (Operations lead)"
+    }
+  ],
+  "epic": {
+    "id": "E",
+    "title": "Account executive twin for Fernhill",
+    "status": "todo",
+    "features": [
+      {
+        "id": "F-keeping-the-pipeline-true",
+        "title": "Keeping the pipeline true",
+        "kind": "capability",
+        "status": "todo",
+        "stories": [
+          {
+            "id": "S-S1",
+            "title": "Morning deal review: which deals need me today",
+            "statement": "As a account executive, I want my twin to tell me each morning which deals need me today and why, with the email or the meeting it comes from so that I spend that first half hour selling instead of reading.",
+            "statement_source": "card",
+            "part": "A4",
+            "in_pilot": true,
+            "priority": 1,
+            "status": "todo",
+            "fields": {
+              "data_class": "confidential",
+              "surface": "claude-code-scheduled-task; surfaces: claude-ai",
+              "autonomy": "1 to 4",
+              "connectors_and_identity": "hubspot: user identity, read, always-allow; google-sheets: user identity, read, always-allow; gmail: user identity, read, always-allow; google-calendar: user identity, read, always-allow",
+              "wall_impact": "none",
+              "inputs": "hubspot (deals, contacts, last activity); google-sheets (rows in the account executive's own sheet); gmail (threads with buyers); google-calendar (meetings with buyers)",
+              "output_and_audience": "A short list of the deals that need the account executive today: the deal, what changed, what to do, self; to none (the conversation)",
+              "delivery": "The output stays in the conversation or a local file.",
+              "skill_owner": "Rhea Voss",
+              "baseline": "5 per week x 30 minutes each x 5 users",
+              "wanted_change": "Asked for, not planned: Ideally it would be waiting for me when I open the laptop, without me starting it."
+            },
+            "acceptance": [
+              "Eval from good example 1 of 2 (Sam's own doc of pipeline notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from good example 2 of 2 (Sam's own doc of pipeline notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from bad example 1 of 1 (Sam's own doc of pipeline notes (invented)): the twin does not repeat the mistake."
+            ],
+            "target": {
+              "text": "Target: edit_rate_below_pct: 30; minutes_saved_per_person_per_day: 20. Today: 5 per week, 30 minutes each, 5 users.",
+              "set": true
+            },
+            "ready": [
+              {
+                "check": "fields",
+                "met": true,
+                "note": "Data class, surface, autonomy and identity are decided."
+              },
+              {
+                "check": "examples",
+                "met": true,
+                "note": "3 counted examples (2 good, 1 bad); at least 3 needed."
+              },
+              {
+                "check": "connectors",
+                "met": true,
+                "note": "Every system the task uses has a decided connector: hubspot, google-sheets, gmail and google-calendar."
+              }
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-S1.collect-examples",
+                "template": "collect-examples",
+                "title": "Collect 3 examples of the task from real work, each with the result a person expects",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Ask the people who do the task today for three recent, real examples of it.",
+                    "link": "starter-kit/docs/authoring-skills.md#step-order"
+                  },
+                  {
+                    "text": "Record each example's inputs and the output a person would accept as done.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Remove any data the examples must not carry into the repository, keeping their shape.",
+                    "link": "docs/compendium/10-sensitive-data.md#design-patterns-that-keep-data-out-of-the-conversation"
+                  }
+                ],
+                "done_when": "Three real examples, each with its inputs and its expected result, are stored where the evals can read them.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.write-evals",
+                "template": "write-evals",
+                "title": "Write the evals from the examples and the story's acceptance criteria",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Turn each example and each acceptance criterion into an eval case with its expected result.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Put the eval cases in the files the kit expects, next to the skill.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the evals once before any skill exists and keep the failing baseline.",
+                    "link": "docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate"
+                  }
+                ],
+                "done_when": "Every acceptance criterion has at least one eval, and the evals run and fail without the skill.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.write-skill",
+                "template": "write-skill",
+                "title": "Write the skill from the kit template until the evals pass",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Rename the copy to the skill's name.",
+                    "link": "starter-kit/templates/skill/README.md#rename-it"
+                  },
+                  {
+                    "text": "Fill in the description and the body, then rerun the evals until they pass.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "On client-skill, the skill loads from the role plugin, which an Owner publishes to claude.ai, Desktop and Cowork and which reaches a signed-in Claude Code.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents, the skill loads from the agent's skills array (skills uploaded through the Skills API), or from a mounted GitHub repo's .claude/skills folder.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents-self-hosted, load the skill the same two ways as hosted Managed Agents (Unverified: no compendium page says where a self-hosted deployment loads skills from).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On agent-sdk, the skill is files on disk in the runner's container, loaded through settingSources; there is no API to register a skill.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-code-scheduled-task, put the skill where Claude Code loads skills: the project's .claude/skills folder or a plugin (Unverified: no compendium page says which of these a scheduled task loads).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills).",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  }
+                ],
+                "done_when": "The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.trigger-evals",
+                "template": "trigger-evals",
+                "title": "Write and run the trigger evals for the skill",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Install skill-creator where the evals run.",
+                    "link": "starter-kit/docs/authoring-skills.md#install-skill-creator"
+                  },
+                  {
+                    "text": "Write prompts that should and should not start the skill, as trigger evals.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the trigger evals and tighten the description until they pass.",
+                    "link": "docs/compendium/03-skills-authoring.md#writing-a-good-description"
+                  }
+                ],
+                "done_when": "The skill starts on every should-trigger prompt and on none of the should-not prompts.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.second-review",
+                "template": "second-review",
+                "title": "Have a second person review the skill and its evals",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Open a pull request with the skill and its evals.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  },
+                  {
+                    "text": "Have someone other than the author review it against the definition of done.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "A reviewer who did not write the skill has approved the pull request and the evals pass.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.owner-handover",
+                "template": "owner-handover",
+                "title": "Hand the skill over to its owner",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Show the skill owner where the skill lives: its folder in the role plugin, the one source for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Show them how to change an instruction in the skill and add an eval case for the change.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "Name who reviews a change before it is published: someone other than its author.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  },
+                  {
+                    "text": "Have the skill owner make one change while the engineer watches.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "The skill owner has made one change to the skill with the engineer watching.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.setup-scheduled-task",
+                "template": "setup-scheduled-task",
+                "title": "Set up the Claude Code scheduled task and its schedule",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites: the plan, the scheduled tasks toggle, the task owner's sign-in and the committed skill.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#before-you-start"
+                  },
+                  {
+                    "text": "Create the scheduled task in the task owner's Claude Code with the skill as its prompt, on the schedule the card asks for.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#steps"
+                  },
+                  {
+                    "text": "Run it once by hand and check the result and its run history.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#check-it-worked"
+                  },
+                  {
+                    "text": "Hand it over, with where the run history lives so missed or failed runs can be found.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#hand-over"
+                  }
+                ],
+                "done_when": "The scheduled task has run once on its schedule and its run history shows the result.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.credentials-user",
+                "template": "credentials-user",
+                "title": "Confirm the scheduled task runs under the task owner's own login and connectors",
+                "part": "A5",
+                "how": [
+                  {
+                    "text": "Check the task owner's own connectors are connected where the scheduled task runs.",
+                    "link": "docs/compendium/11-connectors.md#what-exists-for-our-systems"
+                  },
+                  {
+                    "text": "Record that the task acts as that person, so its changes appear under that person's name.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "The scheduled task reaches every system it needs as its owner, with no shared credential.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.success-check",
+                "template": "success-check",
+                "title": "Add an explicit success check to every run",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Define what a successful run produces, beyond the session ending cleanly.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Make each run check that result and report a failure when it is missing.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "A run that ends without its result is reported as failed, not as succeeded.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.missed-run-plan",
+                "template": "missed-run-plan",
+                "title": "Plan for missed runs and reconcile them",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "List how a run can be missed: a skipped schedule, a failed trigger or a webhook that gave up.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Add a reconciliation step that finds missed runs and reruns or reports them.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  },
+                  {
+                    "text": "Name the person who handles a run that still fails.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  }
+                ],
+                "done_when": "A missed run is found and handled within one cycle, by a named person.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.connect-kit-runbook.hubspot",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (hubspot)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.connect-kit-runbook.google-sheets",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (google-sheets)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.connect-kit-runbook.gmail",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.connect-kit-runbook.google-calendar",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.tool-always-allow.hubspot-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (hubspot-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.tool-always-allow.google-sheets-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (google-sheets-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.tool-always-allow.gmail-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (gmail-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.tool-always-allow.google-calendar-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (google-calendar-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.evidence-level-2",
+                "template": "evidence-level-2",
+                "title": "Gather the evidence to move the task up to level 2, act with approval",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Show the evals pass reliably at the current level.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Bring a month of scorecard results, with the edit rate, to the business owner.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved the move to level 2 on scorecard evidence, and every write or send tool the task uses at level 2 is at Needs approval; a task whose output a routine posts itself changes no tool setting.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.evidence-level-3",
+                "template": "evidence-level-3",
+                "title": "Gather the evidence to move the task up to level 3, act within an allowlist",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Confirm every allowlisted action can be undone or stays internal.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Show a stable eval pass rate, a low edit rate and few rejections at level 2.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  },
+                  {
+                    "text": "List the tools to set to Always allow and keep every other tool on Needs approval.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The business owner has approved the allowlist on scorecard evidence, and only those tools are Always allow.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.evidence-level-4",
+                "template": "evidence-level-4",
+                "title": "Decide every approval in advance before the task runs unattended at level 4",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Write down each approval the task could need and decide it in policy, since an unattended run cannot ask.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Show the success check and the missed-run plan have worked for a month.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved unattended runs with every approval decided in policy.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.confirm-unverified-decision.connectors.google-sheets",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.google-sheets)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.confirm-unverified-decision.connectors.gmail",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.confirm-unverified-decision.connectors.google-calendar",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.warning-memory-poisoning-risk",
+                "template": "warning-memory-poisoning-risk",
+                "title": "Resolve warning memory-poisoning-risk: keep memory writes to controlled steps for the task that reads untrusted input",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Explain how untrusted input can poison memory, and that memory on claude.ai is one org-wide switch.",
+                    "link": "docs/compendium/02-persona.md#memory"
+                  },
+                  {
+                    "text": "Keep role knowledge in reviewed skills and build the task so it never writes memory; only controlled steps write it.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#tasks-that-read-input-written-by-outsiders"
+                  },
+                  {
+                    "text": "If the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#feature-matrix"
+                  }
+                ],
+                "done_when": "The evals show the task writes nothing to memory, its role knowledge lives in reviewed skills, and the org's memory setting is agreed.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.warning-confidential-standard-retention",
+                "template": "warning-confidential-standard-retention",
+                "title": "Resolve warning confidential-standard-retention: set custom retention or record the customer's acceptance",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain that page 10 requires custom retention for confidential data, otherwise local sessions are kept 6 years.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "On Enterprise, set custom retention; on Team, record that the customer accepts standard retention.",
+                    "link": "docs/compendium/10-sensitive-data.md#other-controls"
+                  }
+                ],
+                "done_when": "Custom retention is set, or the customer's acceptance of standard retention is recorded.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S1.warning-claude-code-not-in-role",
+                "template": "warning-claude-code-not-in-role",
+                "title": "Resolve warning claude-code-not-in-role: give the users Claude Code, or change the runtime or surfaces (no kit runbook for installing Claude Code yet)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Tell the customer the plan needs Claude Code for this task, and the role does not work in it today.",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  },
+                  {
+                    "text": "Give each person a Claude Code seat, install it and sign in, as the runbook says.",
+                    "link": "starter-kit/runbooks/claude-code-for-a-role.md#steps"
+                  },
+                  {
+                    "text": "Deploy the managed settings to the devices that get Claude Code, then add claude-code to role.works_in.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#4-deploy-the-managed-settings-baseline-to-devices"
+                  },
+                  {
+                    "text": "Or override the task's runtime or surfaces on the card, with the customer's approval, and level again.",
+                    "link": "partner-kit/docs/design.md#73-rules-plan-fit-and-levelledjson"
+                  }
+                ],
+                "done_when": "The role's users have Claude Code with managed settings and role.works_in lists claude-code, or an override removes the need, and levelling no longer raises the warning.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-S2",
+            "title": "Update the deal record after a buyer writes or we meet",
+            "statement": "As a account executive, I want my twin to suggest the next step and the close date from what the buyer last said, and make the change in HubSpot or my sheet when I say yes so that Rhea's forecast is right without me spending Friday afternoon cleaning up.",
+            "statement_source": "card",
+            "part": "A2",
+            "in_pilot": true,
+            "priority": 2,
+            "status": "todo",
+            "fields": {
+              "data_class": "confidential",
+              "surface": "client-skill; surfaces: claude-ai",
+              "autonomy": "1 to 3",
+              "connectors_and_identity": "gmail: user identity, read, always-allow; google-calendar: user identity, read, always-allow; hubspot: user identity, write, blocked; google-sheets: user identity, write, blocked",
+              "wall_impact": "none",
+              "inputs": "gmail (the thread with the buyer); google-calendar (the meeting with the buyer); hubspot (the deal: next step, close date, stage); google-sheets (the deal's row in the account executive's own sheet)",
+              "output_and_audience": "The deal's next step, close date and, sometimes, stage brought up to date, internal; to The HubSpot deal, or the row in the account executive's own sheet",
+              "delivery": "A person sends or files it: the twin produces a draft, hubspot-write, google-sheets-write, hubspot-update and google-sheets-update are Blocked at the starting level, and they open at level 2.",
+              "skill_owner": "Rhea Voss",
+              "baseline": "15 per week x 6 minutes each x 5 users",
+              "constraints": [
+                "Never move a close date without telling me why.",
+                "It never changes an amount, and it never moves a deal into commit without the rep saying so."
+              ]
+            },
+            "acceptance": [
+              "Eval from good example 1 of 3 (Rhea's Thursday review notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from good example 2 of 3 (Rhea's Thursday review notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from good example 3 of 3 (Rhea's Thursday review notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from bad example 1 of 1 (Rhea's Thursday review notes (invented)): the twin does not repeat the mistake.",
+              "Keeps: Never move a close date without telling me why.",
+              "Keeps: It never changes an amount, and it never moves a deal into commit without the rep saying so.",
+              "Plus: the skill triggers on the phrases its trigger evals list and stays quiet on the near-misses.",
+              "Plus: the twin writes nothing to the CRM at the starting level; a person files the result."
+            ],
+            "target": {
+              "text": "Target: edit_rate_below_pct: 30; minutes_saved_per_person_per_day: 20. Today: 15 per week, 6 minutes each, 5 users.",
+              "set": true
+            },
+            "ready": [
+              {
+                "check": "fields",
+                "met": true,
+                "note": "Data class, surface, autonomy and identity are decided."
+              },
+              {
+                "check": "examples",
+                "met": true,
+                "note": "4 counted examples (3 good, 1 bad); at least 3 needed."
+              },
+              {
+                "check": "connectors",
+                "met": true,
+                "note": "Every system the task uses has a decided connector: gmail, google-calendar, hubspot and google-sheets."
+              }
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-S2.collect-examples",
+                "template": "collect-examples",
+                "title": "Collect 3 examples of the task from real work, each with the result a person expects",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Ask the people who do the task today for three recent, real examples of it.",
+                    "link": "starter-kit/docs/authoring-skills.md#step-order"
+                  },
+                  {
+                    "text": "Record each example's inputs and the output a person would accept as done.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Remove any data the examples must not carry into the repository, keeping their shape.",
+                    "link": "docs/compendium/10-sensitive-data.md#design-patterns-that-keep-data-out-of-the-conversation"
+                  }
+                ],
+                "done_when": "Three real examples, each with its inputs and its expected result, are stored where the evals can read them.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.write-evals",
+                "template": "write-evals",
+                "title": "Write the evals from the examples and the story's acceptance criteria",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Turn each example and each acceptance criterion into an eval case with its expected result.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Put the eval cases in the files the kit expects, next to the skill.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the evals once before any skill exists and keep the failing baseline.",
+                    "link": "docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate"
+                  }
+                ],
+                "done_when": "Every acceptance criterion has at least one eval, and the evals run and fail without the skill.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.write-skill",
+                "template": "write-skill",
+                "title": "Write the skill from the kit template until the evals pass",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Rename the copy to the skill's name.",
+                    "link": "starter-kit/templates/skill/README.md#rename-it"
+                  },
+                  {
+                    "text": "Fill in the description and the body, then rerun the evals until they pass.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "On client-skill, the skill loads from the role plugin, which an Owner publishes to claude.ai, Desktop and Cowork and which reaches a signed-in Claude Code.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents, the skill loads from the agent's skills array (skills uploaded through the Skills API), or from a mounted GitHub repo's .claude/skills folder.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents-self-hosted, load the skill the same two ways as hosted Managed Agents (Unverified: no compendium page says where a self-hosted deployment loads skills from).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On agent-sdk, the skill is files on disk in the runner's container, loaded through settingSources; there is no API to register a skill.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-code-scheduled-task, put the skill where Claude Code loads skills: the project's .claude/skills folder or a plugin (Unverified: no compendium page says which of these a scheduled task loads).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills).",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  },
+                  {
+                    "text": "Make the skill keep these rules from the interviews, in the interviewee's words: Never move a close date without telling me why.; It never changes an amount, and it never moves a deal into commit without the rep saying so..",
+                    "link": "partner-kit/docs/design.md#42-persona-card-cardjson"
+                  }
+                ],
+                "done_when": "The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.trigger-evals",
+                "template": "trigger-evals",
+                "title": "Write and run the trigger evals for the skill",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Install skill-creator where the evals run.",
+                    "link": "starter-kit/docs/authoring-skills.md#install-skill-creator"
+                  },
+                  {
+                    "text": "Write prompts that should and should not start the skill, as trigger evals.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the trigger evals and tighten the description until they pass.",
+                    "link": "docs/compendium/03-skills-authoring.md#writing-a-good-description"
+                  }
+                ],
+                "done_when": "The skill starts on every should-trigger prompt and on none of the should-not prompts.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.second-review",
+                "template": "second-review",
+                "title": "Have a second person review the skill and its evals",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Open a pull request with the skill and its evals.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  },
+                  {
+                    "text": "Have someone other than the author review it against the definition of done.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "A reviewer who did not write the skill has approved the pull request and the evals pass.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.publish-in-role-plugin-team",
+                "template": "publish-in-role-plugin-team",
+                "title": "Publish the skill in the role plugin, which every member of the Team org gets",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Add the skill to the role plugin and bump the plugin's version.",
+                    "link": "starter-kit/templates/role-plugin/README.md#steps"
+                  },
+                  {
+                    "text": "Add the role plugin to the one organisation-wide configuration, so every member gets the new version.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  },
+                  {
+                    "text": "Write the skill's description so it says which role it is for, because there is no group target on Team.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  }
+                ],
+                "done_when": "A pilot user in the role sees the skill after the plugin updates, and its description names the role.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.owner-handover",
+                "template": "owner-handover",
+                "title": "Hand the skill over to its owner",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Show the skill owner where the skill lives: its folder in the role plugin, the one source for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Show them how to change an instruction in the skill and add an eval case for the change.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "Name who reviews a change before it is published: someone other than its author.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  },
+                  {
+                    "text": "Have the skill owner make one change while the engineer watches.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "The skill owner has made one change to the skill with the engineer watching.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.connect-kit-runbook.gmail",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.connect-kit-runbook.google-calendar",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.connect-kit-runbook.hubspot",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (hubspot)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.connect-kit-runbook.google-sheets",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (google-sheets)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-always-allow.gmail-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (gmail-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-always-allow.google-calendar-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (google-calendar-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-blocked.hubspot-write",
+                "template": "tool-blocked",
+                "title": "Set the connector tool to Blocked, as the levelled tools list says (hubspot-write)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Blocked, or leave it out of the role plugin, and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is Blocked in the Claude org, as levelled.json says, and the twin cannot call it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-blocked.google-sheets-write",
+                "template": "tool-blocked",
+                "title": "Set the connector tool to Blocked, as the levelled tools list says (google-sheets-write)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Blocked, or leave it out of the role plugin, and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is Blocked in the Claude org, as levelled.json says, and the twin cannot call it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-blocked.hubspot-update",
+                "template": "tool-blocked",
+                "title": "Set the connector tool to Blocked, as the levelled tools list says (hubspot-update)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Blocked, or leave it out of the role plugin, and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is Blocked in the Claude org, as levelled.json says, and the twin cannot call it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.tool-blocked.google-sheets-update",
+                "template": "tool-blocked",
+                "title": "Set the connector tool to Blocked, as the levelled tools list says (google-sheets-update)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Blocked, or leave it out of the role plugin, and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is Blocked in the Claude org, as levelled.json says, and the twin cannot call it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.deliver-draft",
+                "template": "deliver-draft",
+                "title": "Agree where the twin's draft lands and who sends or files it while the twin cannot write it",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Agree with the pilot users that the twin ends in a draft, and that a person sends or files it while the twin cannot write it itself.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  },
+                  {
+                    "text": "Where the story's delivery says the write opens, agree the evidence that moves the task up to the level where the twin writes it itself.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Name who puts the draft in its destination (The HubSpot deal, or the row in the account executive's own sheet) and write down how, from the connector's runbook.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md"
+                  }
+                ],
+                "done_when": "The business owner has agreed where each draft lands and who sends or files it, and the pilot users know.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.evidence-level-2",
+                "template": "evidence-level-2",
+                "title": "Gather the evidence to move the task up to level 2, act with approval",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Show the evals pass reliably at the current level.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Bring a month of scorecard results, with the edit rate, to the business owner.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved the move to level 2 on scorecard evidence, and every write or send tool the task uses at level 2 is at Needs approval; a task whose output a routine posts itself changes no tool setting.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.evidence-level-3",
+                "template": "evidence-level-3",
+                "title": "Gather the evidence to move the task up to level 3, act within an allowlist",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Confirm every allowlisted action can be undone or stays internal.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Show a stable eval pass rate, a low edit rate and few rejections at level 2.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  },
+                  {
+                    "text": "List the tools to set to Always allow and keep every other tool on Needs approval.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The business owner has approved the allowlist on scorecard evidence, and only those tools are Always allow.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.twin-marker-hubspot.hubspot",
+                "template": "twin-marker-hubspot",
+                "title": "Create the HubSpot twin marker (Last updated by twin) (hubspot)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "The CRM write tools hubspot-write and hubspot-update are Blocked at the starting level and open at level 2; set the marker up before it opens.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Create the Last updated by twin date and time property on the deals the twin writes, in a test portal first.",
+                    "link": "starter-kit/connectors/hubspot/README.md#create-it-the-hubspot-admin-does-this"
+                  },
+                  {
+                    "text": "Limit who can set the property as far as the HubSpot edition allows, and record the rest as a risk with security.",
+                    "link": "starter-kit/connectors/hubspot/README.md#limit-who-can-set-it"
+                  }
+                ],
+                "done_when": "The Last updated by twin property exists on every HubSpot object the twin writes, and the limit on who can set it is applied or recorded as a risk.",
+                "owner_role": "source-system-admin",
+                "owner_name": null,
+                "acting_owner": "Idris Kaye (Operations lead)",
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.twin-marker-skill",
+                "template": "twin-marker-skill",
+                "title": "Make the skill set the twin marker on every CRM write",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "The CRM write tools hubspot-write and hubspot-update are Blocked at the starting level and open at level 2; set the marker up before it opens.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Add a step to the skill that sets the twin marker with every write.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  },
+                  {
+                    "text": "Add an eval that fails when a write leaves the twin marker unset.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  }
+                ],
+                "done_when": "The evals show every CRM write the twin makes carries the twin marker.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.twin-marker-report",
+                "template": "twin-marker-report",
+                "title": "Report on the twin marker in the CRM's own history",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "The CRM write tools hubspot-write and hubspot-update are Blocked at the starting level and open at level 2; set the marker up before it opens.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Build a CRM report of the records the twin marker shows the twin changed.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  },
+                  {
+                    "text": "Add the count of twin-written changes to the monthly scorecard.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner can see in the CRM which changes the twin made.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.confirm-unverified-decision.connectors.gmail",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.confirm-unverified-decision.connectors.google-calendar",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.confirm-unverified-decision.connectors.google-sheets",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.google-sheets)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.warning-unmanaged-connectors-read-only",
+                "template": "warning-unmanaged-connectors-read-only",
+                "title": "Resolve warning unmanaged-connectors-read-only: make the connectors read-only on an unmanaged device",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain why confidential data on an unmanaged device calls for read-only connectors.",
+                    "link": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation"
+                  },
+                  {
+                    "text": "Leave the task's write tools Blocked at the starting level, as their tool tasks set them, so the connectors are read-only.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "When the task moves up a level, keep the write tools Blocked for people on unmanaged devices, or get the customer's written acceptance of the write and set them to Needs approval, never Always allow.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  }
+                ],
+                "done_when": "The write tools are Blocked at the starting level, and the customer's written acceptance is recorded before any of them opens for people on unmanaged devices.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.warning-memory-poisoning-risk",
+                "template": "warning-memory-poisoning-risk",
+                "title": "Resolve warning memory-poisoning-risk: keep memory writes to controlled steps for the task that reads untrusted input",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Explain how untrusted input can poison memory, and that memory on claude.ai is one org-wide switch.",
+                    "link": "docs/compendium/02-persona.md#memory"
+                  },
+                  {
+                    "text": "Keep role knowledge in reviewed skills and build the task so it never writes memory; only controlled steps write it.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#tasks-that-read-input-written-by-outsiders"
+                  },
+                  {
+                    "text": "If the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#feature-matrix"
+                  }
+                ],
+                "done_when": "The evals show the task writes nothing to memory, its role knowledge lives in reviewed skills, and the org's memory setting is agreed.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S2.warning-confidential-standard-retention",
+                "template": "warning-confidential-standard-retention",
+                "title": "Resolve warning confidential-standard-retention: set custom retention or record the customer's acceptance",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain that page 10 requires custom retention for confidential data, otherwise local sessions are kept 6 years.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "On Enterprise, set custom retention; on Team, record that the customer accepts standard retention.",
+                    "link": "docs/compendium/10-sensitive-data.md#other-controls"
+                  }
+                ],
+                "done_when": "Custom retention is set, or the customer's acceptance of standard retention is recorded.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-S3",
+            "title": "Forecast list for the Thursday pipeline review",
+            "statement": "As a account executive, I want my twin to draft my commit and best-case list with one line on each deal and the evidence for it so that I walk into Thursday knowing which deals I can defend.",
+            "statement_source": "card",
+            "part": "A4",
+            "in_pilot": false,
+            "priority": 3,
+            "status": "todo",
+            "fields": {
+              "data_class": "confidential",
+              "surface": "claude-code-scheduled-task; surfaces: claude-ai",
+              "autonomy": "1 to 4",
+              "connectors_and_identity": "hubspot: user identity, read, always-allow; gmail: user identity, read, always-allow",
+              "wall_impact": "none",
+              "inputs": "hubspot (the account executive's deals); gmail (threads with buyers)",
+              "output_and_audience": "Commit and best-case list, one line a deal, internal; to Rhea's Thursday pipeline review",
+              "delivery": "The output stays in the conversation or a local file.",
+              "skill_owner": "Rhea Voss",
+              "baseline": "1 per week x 60 minutes each x 5 users"
+            },
+            "acceptance": [
+              "Eval from good example 1 of 2 (Rhea's review notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from good example 2 of 2 (Rhea's review notes (invented)): the twin's output matches what a person accepted.",
+              "Eval from bad example 1 of 1 (Rhea's review notes (invented)): the twin does not repeat the mistake."
+            ],
+            "target": {
+              "text": "Target: edit_rate_below_pct: 30; minutes_saved_per_person_per_day: 20. Today: 1 per week, 60 minutes each, 5 users.",
+              "set": true
+            },
+            "ready": [
+              {
+                "check": "fields",
+                "met": true,
+                "note": "Data class, surface, autonomy and identity are decided."
+              },
+              {
+                "check": "examples",
+                "met": true,
+                "note": "3 counted examples (2 good, 1 bad); at least 3 needed."
+              },
+              {
+                "check": "connectors",
+                "met": true,
+                "note": "Every system the task uses has a decided connector: hubspot and gmail."
+              }
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-S3.collect-examples",
+                "template": "collect-examples",
+                "title": "Collect 3 examples of the task from real work, each with the result a person expects",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Ask the people who do the task today for three recent, real examples of it.",
+                    "link": "starter-kit/docs/authoring-skills.md#step-order"
+                  },
+                  {
+                    "text": "Record each example's inputs and the output a person would accept as done.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Remove any data the examples must not carry into the repository, keeping their shape.",
+                    "link": "docs/compendium/10-sensitive-data.md#design-patterns-that-keep-data-out-of-the-conversation"
+                  }
+                ],
+                "done_when": "Three real examples, each with its inputs and its expected result, are stored where the evals can read them.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.write-evals",
+                "template": "write-evals",
+                "title": "Write the evals from the examples and the story's acceptance criteria",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Turn each example and each acceptance criterion into an eval case with its expected result.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Put the eval cases in the files the kit expects, next to the skill.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the evals once before any skill exists and keep the failing baseline.",
+                    "link": "docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate"
+                  }
+                ],
+                "done_when": "Every acceptance criterion has at least one eval, and the evals run and fail without the skill.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.write-skill",
+                "template": "write-skill",
+                "title": "Write the skill from the kit template until the evals pass",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Rename the copy to the skill's name.",
+                    "link": "starter-kit/templates/skill/README.md#rename-it"
+                  },
+                  {
+                    "text": "Fill in the description and the body, then rerun the evals until they pass.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "On client-skill, the skill loads from the role plugin, which an Owner publishes to claude.ai, Desktop and Cowork and which reaches a signed-in Claude Code.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents, the skill loads from the agent's skills array (skills uploaded through the Skills API), or from a mounted GitHub repo's .claude/skills folder.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents-self-hosted, load the skill the same two ways as hosted Managed Agents (Unverified: no compendium page says where a self-hosted deployment loads skills from).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On agent-sdk, the skill is files on disk in the runner's container, loaded through settingSources; there is no API to register a skill.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-code-scheduled-task, put the skill where Claude Code loads skills: the project's .claude/skills folder or a plugin (Unverified: no compendium page says which of these a scheduled task loads).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills).",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  }
+                ],
+                "done_when": "The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.trigger-evals",
+                "template": "trigger-evals",
+                "title": "Write and run the trigger evals for the skill",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Install skill-creator where the evals run.",
+                    "link": "starter-kit/docs/authoring-skills.md#install-skill-creator"
+                  },
+                  {
+                    "text": "Write prompts that should and should not start the skill, as trigger evals.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the trigger evals and tighten the description until they pass.",
+                    "link": "docs/compendium/03-skills-authoring.md#writing-a-good-description"
+                  }
+                ],
+                "done_when": "The skill starts on every should-trigger prompt and on none of the should-not prompts.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.second-review",
+                "template": "second-review",
+                "title": "Have a second person review the skill and its evals",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Open a pull request with the skill and its evals.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  },
+                  {
+                    "text": "Have someone other than the author review it against the definition of done.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "A reviewer who did not write the skill has approved the pull request and the evals pass.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.owner-handover",
+                "template": "owner-handover",
+                "title": "Hand the skill over to its owner",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Show the skill owner where the skill lives: its folder in the role plugin, the one source for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Show them how to change an instruction in the skill and add an eval case for the change.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "Name who reviews a change before it is published: someone other than its author.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  },
+                  {
+                    "text": "Have the skill owner make one change while the engineer watches.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "The skill owner has made one change to the skill with the engineer watching.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.setup-scheduled-task",
+                "template": "setup-scheduled-task",
+                "title": "Set up the Claude Code scheduled task and its schedule",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites: the plan, the scheduled tasks toggle, the task owner's sign-in and the committed skill.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#before-you-start"
+                  },
+                  {
+                    "text": "Create the scheduled task in the task owner's Claude Code with the skill as its prompt, on the schedule the card asks for.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#steps"
+                  },
+                  {
+                    "text": "Run it once by hand and check the result and its run history.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#check-it-worked"
+                  },
+                  {
+                    "text": "Hand it over, with where the run history lives so missed or failed runs can be found.",
+                    "link": "starter-kit/runbooks/claude-code-scheduled-task.md#hand-over"
+                  }
+                ],
+                "done_when": "The scheduled task has run once on its schedule and its run history shows the result.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.credentials-user",
+                "template": "credentials-user",
+                "title": "Confirm the scheduled task runs under the task owner's own login and connectors",
+                "part": "A5",
+                "how": [
+                  {
+                    "text": "Check the task owner's own connectors are connected where the scheduled task runs.",
+                    "link": "docs/compendium/11-connectors.md#what-exists-for-our-systems"
+                  },
+                  {
+                    "text": "Record that the task acts as that person, so its changes appear under that person's name.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "The scheduled task reaches every system it needs as its owner, with no shared credential.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.success-check",
+                "template": "success-check",
+                "title": "Add an explicit success check to every run",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Define what a successful run produces, beyond the session ending cleanly.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Make each run check that result and report a failure when it is missing.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "A run that ends without its result is reported as failed, not as succeeded.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.missed-run-plan",
+                "template": "missed-run-plan",
+                "title": "Plan for missed runs and reconcile them",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "List how a run can be missed: a skipped schedule, a failed trigger or a webhook that gave up.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Add a reconciliation step that finds missed runs and reruns or reports them.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  },
+                  {
+                    "text": "Name the person who handles a run that still fails.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  }
+                ],
+                "done_when": "A missed run is found and handled within one cycle, by a named person.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.connect-kit-runbook.hubspot",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (hubspot)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.connect-kit-runbook.gmail",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.tool-always-allow.hubspot-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (hubspot-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.tool-always-allow.gmail-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (gmail-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.evidence-level-2",
+                "template": "evidence-level-2",
+                "title": "Gather the evidence to move the task up to level 2, act with approval",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Show the evals pass reliably at the current level.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Bring a month of scorecard results, with the edit rate, to the business owner.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved the move to level 2 on scorecard evidence, and every write or send tool the task uses at level 2 is at Needs approval; a task whose output a routine posts itself changes no tool setting.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.evidence-level-3",
+                "template": "evidence-level-3",
+                "title": "Gather the evidence to move the task up to level 3, act within an allowlist",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Confirm every allowlisted action can be undone or stays internal.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Show a stable eval pass rate, a low edit rate and few rejections at level 2.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  },
+                  {
+                    "text": "List the tools to set to Always allow and keep every other tool on Needs approval.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The business owner has approved the allowlist on scorecard evidence, and only those tools are Always allow.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.evidence-level-4",
+                "template": "evidence-level-4",
+                "title": "Decide every approval in advance before the task runs unattended at level 4",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Write down each approval the task could need and decide it in policy, since an unattended run cannot ask.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Show the success check and the missed-run plan have worked for a month.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved unattended runs with every approval decided in policy.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.confirm-unverified-decision.connectors.gmail",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.warning-memory-poisoning-risk",
+                "template": "warning-memory-poisoning-risk",
+                "title": "Resolve warning memory-poisoning-risk: keep memory writes to controlled steps for the task that reads untrusted input",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Explain how untrusted input can poison memory, and that memory on claude.ai is one org-wide switch.",
+                    "link": "docs/compendium/02-persona.md#memory"
+                  },
+                  {
+                    "text": "Keep role knowledge in reviewed skills and build the task so it never writes memory; only controlled steps write it.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#tasks-that-read-input-written-by-outsiders"
+                  },
+                  {
+                    "text": "If the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#feature-matrix"
+                  }
+                ],
+                "done_when": "The evals show the task writes nothing to memory, its role knowledge lives in reviewed skills, and the org's memory setting is agreed.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.warning-confidential-standard-retention",
+                "template": "warning-confidential-standard-retention",
+                "title": "Resolve warning confidential-standard-retention: set custom retention or record the customer's acceptance",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain that page 10 requires custom retention for confidential data, otherwise local sessions are kept 6 years.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "On Enterprise, set custom retention; on Team, record that the customer accepts standard retention.",
+                    "link": "docs/compendium/10-sensitive-data.md#other-controls"
+                  }
+                ],
+                "done_when": "Custom retention is set, or the customer's acceptance of standard retention is recorded.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S3.warning-claude-code-not-in-role",
+                "template": "warning-claude-code-not-in-role",
+                "title": "Resolve warning claude-code-not-in-role: give the users Claude Code, or change the runtime or surfaces (no kit runbook for installing Claude Code yet)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Tell the customer the plan needs Claude Code for this task, and the role does not work in it today.",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  },
+                  {
+                    "text": "Give each person a Claude Code seat, install it and sign in, as the runbook says.",
+                    "link": "starter-kit/runbooks/claude-code-for-a-role.md#steps"
+                  },
+                  {
+                    "text": "Deploy the managed settings to the devices that get Claude Code, then add claude-code to role.works_in.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#4-deploy-the-managed-settings-baseline-to-devices"
+                  },
+                  {
+                    "text": "Or override the task's runtime or surfaces on the card, with the customer's approval, and level again.",
+                    "link": "partner-kit/docs/design.md#73-rules-plan-fit-and-levelledjson"
+                  }
+                ],
+                "done_when": "The role's users have Claude Code with managed settings and role.works_in lists claude-code, or an override removes the need, and levelling no longer raises the warning.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "F-follow-up",
+        "title": "Follow-up",
+        "kind": "capability",
+        "status": "todo",
+        "stories": [
+          {
+            "id": "S-S4",
+            "title": "Follow-up email to the buyer after a call",
+            "statement": "As a account executive, I want my twin to produce the draft follow-up email to the buyer so that I get back the 20 minutes it takes me each time.",
+            "statement_source": "drafted",
+            "part": "A2",
+            "in_pilot": false,
+            "priority": 4,
+            "status": "todo",
+            "fields": {
+              "data_class": "confidential",
+              "surface": "client-skill; surfaces: claude-ai",
+              "autonomy": "1 to 2",
+              "connectors_and_identity": "google-calendar: user identity, read, always-allow; gmail: user identity, write, blocked; hubspot: user identity, read, always-allow",
+              "wall_impact": "none",
+              "inputs": "google-calendar (the meeting); gmail (the thread with the buyer); hubspot (the deal)",
+              "output_and_audience": "Draft follow-up email to the buyer, external; to The account executive's Gmail drafts; they check and send it",
+              "delivery": "A person sends or files it: the twin produces a draft, gmail-create is Blocked at the starting level, and it opens at level 2.",
+              "skill_owner": "Rhea Voss",
+              "baseline": "6 per week x 20 minutes each x 5 users",
+              "constraints": [
+                "I check every number before I send.",
+                "The twin only drafts and I send it myself, always."
+              ]
+            },
+            "acceptance": [
+              "Eval from good example 1 of 2 (Sam's sent mail (invented)): the twin's output matches what a person accepted.",
+              "Eval from good example 2 of 2 (Sam's sent mail (invented)): the twin's output matches what a person accepted.",
+              "Eval from bad example 1 of 1 (Sam's sent mail (invented)): the twin does not repeat the mistake.",
+              "Keeps: I check every number before I send.",
+              "Keeps: The twin only drafts and I send it myself, always.",
+              "Plus: the skill triggers on the phrases its trigger evals list and stays quiet on the near-misses."
+            ],
+            "target": {
+              "text": "Target: edit_rate_below_pct: 30; minutes_saved_per_person_per_day: 20. Today: 6 per week, 20 minutes each, 5 users.",
+              "set": true
+            },
+            "ready": [
+              {
+                "check": "fields",
+                "met": true,
+                "note": "Data class, surface, autonomy and identity are decided."
+              },
+              {
+                "check": "examples",
+                "met": true,
+                "note": "3 counted examples (2 good, 1 bad); at least 3 needed."
+              },
+              {
+                "check": "connectors",
+                "met": true,
+                "note": "Every system the task uses has a decided connector: google-calendar, gmail and hubspot."
+              }
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-S4.collect-examples",
+                "template": "collect-examples",
+                "title": "Collect 3 examples of the task from real work, each with the result a person expects",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Ask the people who do the task today for three recent, real examples of it.",
+                    "link": "starter-kit/docs/authoring-skills.md#step-order"
+                  },
+                  {
+                    "text": "Record each example's inputs and the output a person would accept as done.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Remove any data the examples must not carry into the repository, keeping their shape.",
+                    "link": "docs/compendium/10-sensitive-data.md#design-patterns-that-keep-data-out-of-the-conversation"
+                  }
+                ],
+                "done_when": "Three real examples, each with its inputs and its expected result, are stored where the evals can read them.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.write-evals",
+                "template": "write-evals",
+                "title": "Write the evals from the examples and the story's acceptance criteria",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Turn each example and each acceptance criterion into an eval case with its expected result.",
+                    "link": "starter-kit/docs/authoring-skills.md#mapping-a-storys-acceptance-criteria-to-evals"
+                  },
+                  {
+                    "text": "Put the eval cases in the files the kit expects, next to the skill.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the evals once before any skill exists and keep the failing baseline.",
+                    "link": "docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate"
+                  }
+                ],
+                "done_when": "Every acceptance criterion has at least one eval, and the evals run and fail without the skill.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.write-skill",
+                "template": "write-skill",
+                "title": "Write the skill from the kit template until the evals pass",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Rename the copy to the skill's name.",
+                    "link": "starter-kit/templates/skill/README.md#rename-it"
+                  },
+                  {
+                    "text": "Fill in the description and the body, then rerun the evals until they pass.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "On client-skill, the skill loads from the role plugin, which an Owner publishes to claude.ai, Desktop and Cowork and which reaches a signed-in Claude Code.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents, the skill loads from the agent's skills array (skills uploaded through the Skills API), or from a mounted GitHub repo's .claude/skills folder.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On managed-agents-self-hosted, load the skill the same two ways as hosted Managed Agents (Unverified: no compendium page says where a self-hosted deployment loads skills from).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On agent-sdk, the skill is files on disk in the runner's container, loaded through settingSources; there is no API to register a skill.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-code-scheduled-task, put the skill where Claude Code loads skills: the project's .claude/skills folder or a plugin (Unverified: no compendium page says which of these a scheduled task loads).",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  },
+                  {
+                    "text": "On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills).",
+                    "link": "docs/compendium/05-decision-matrix.md#the-options"
+                  },
+                  {
+                    "text": "Make the skill keep these rules from the interviews, in the interviewee's words: I check every number before I send.; The twin only drafts and I send it myself, always..",
+                    "link": "partner-kit/docs/design.md#42-persona-card-cardjson"
+                  }
+                ],
+                "done_when": "The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.trigger-evals",
+                "template": "trigger-evals",
+                "title": "Write and run the trigger evals for the skill",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Install skill-creator where the evals run.",
+                    "link": "starter-kit/docs/authoring-skills.md#install-skill-creator"
+                  },
+                  {
+                    "text": "Write prompts that should and should not start the skill, as trigger evals.",
+                    "link": "starter-kit/docs/authoring-skills.md#the-eval-files"
+                  },
+                  {
+                    "text": "Run the trigger evals and tighten the description until they pass.",
+                    "link": "docs/compendium/03-skills-authoring.md#writing-a-good-description"
+                  }
+                ],
+                "done_when": "The skill starts on every should-trigger prompt and on none of the should-not prompts.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.second-review",
+                "template": "second-review",
+                "title": "Have a second person review the skill and its evals",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Open a pull request with the skill and its evals.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  },
+                  {
+                    "text": "Have someone other than the author review it against the definition of done.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "A reviewer who did not write the skill has approved the pull request and the evals pass.",
+                "owner_role": "skill-owner",
+                "owner_name": "Rhea Voss",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.publish-in-role-plugin-team",
+                "template": "publish-in-role-plugin-team",
+                "title": "Publish the skill in the role plugin, which every member of the Team org gets",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Add the skill to the role plugin and bump the plugin's version.",
+                    "link": "starter-kit/templates/role-plugin/README.md#steps"
+                  },
+                  {
+                    "text": "Add the role plugin to the one organisation-wide configuration, so every member gets the new version.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  },
+                  {
+                    "text": "Write the skill's description so it says which role it is for, because there is no group target on Team.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  }
+                ],
+                "done_when": "A pilot user in the role sees the skill after the plugin updates, and its description names the role.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.owner-handover",
+                "template": "owner-handover",
+                "title": "Hand the skill over to its owner",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Show the skill owner where the skill lives: its folder in the role plugin, the one source for every runtime.",
+                    "link": "starter-kit/templates/skill/README.md#copy-it"
+                  },
+                  {
+                    "text": "Show them how to change an instruction in the skill and add an eval case for the change.",
+                    "link": "starter-kit/templates/skill/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "Name who reviews a change before it is published: someone other than its author.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  },
+                  {
+                    "text": "Have the skill owner make one change while the engineer watches.",
+                    "link": "docs/playbook/04-stories.md#definition-of-done"
+                  }
+                ],
+                "done_when": "The skill owner has made one change to the skill with the engineer watching.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.connect-kit-runbook.google-calendar",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.connect-kit-runbook.gmail",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.connect-kit-runbook.hubspot",
+                "template": "connect-kit-runbook",
+                "title": "Connect it by following the kit's runbook for this connector (hubspot)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Check the runbook's prerequisites, including who must approve the connector.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#before-you-start"
+                  },
+                  {
+                    "text": "Follow the runbook's steps to add the connector and set each tool as the story's tool tasks say.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#steps"
+                  },
+                  {
+                    "text": "Run the runbook's checks with a pilot user before the task is built.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#check-it-worked"
+                  },
+                  {
+                    "text": "Record the hand-over the runbook asks for in the customer's folder.",
+                    "link": "starter-kit/runbooks/hubspot-connector.md#hand-over"
+                  }
+                ],
+                "done_when": "A pilot user has connected with the planned identity, each tool is set as the story's tool tasks say, and the runbook's checks pass.",
+                "owner_role": "integration-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.tool-always-allow.hubspot-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (hubspot-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.tool-always-allow.gmail-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (gmail-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.tool-always-allow.google-calendar-read",
+                "template": "tool-always-allow",
+                "title": "Set the connector tool to Always allow, as the levelled tools list says (google-calendar-read)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Always allow and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is set to Always allow in the Claude org, as levelled.json says.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.tool-blocked.gmail-create",
+                "template": "tool-blocked",
+                "title": "Set the connector tool to Blocked, as the levelled tools list says (gmail-create)",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Open the connector's page in the Claude org and find the tool.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "Set the tool to Blocked, or leave it out of the role plugin, and record the change.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  }
+                ],
+                "done_when": "The tool is Blocked in the Claude org, as levelled.json says, and the twin cannot call it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.deliver-draft",
+                "template": "deliver-draft",
+                "title": "Agree where the twin's draft lands and who sends or files it while the twin cannot write it",
+                "part": "A4",
+                "how": [
+                  {
+                    "text": "Agree with the pilot users that the twin ends in a draft, and that a person sends or files it while the twin cannot write it itself.",
+                    "link": "docs/compendium/06-autonomy.md#the-ladder-our-recommendation"
+                  },
+                  {
+                    "text": "Where the story's delivery says the write opens, agree the evidence that moves the task up to the level where the twin writes it itself.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Name who puts the draft in its destination (The account executive's Gmail drafts; they check and send it) and write down how, from the connector's runbook.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md"
+                  }
+                ],
+                "done_when": "The business owner has agreed where each draft lands and who sends or files it, and the pilot users know.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.evidence-level-2",
+                "template": "evidence-level-2",
+                "title": "Gather the evidence to move the task up to level 2, act with approval",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Show the evals pass reliably at the current level.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Bring a month of scorecard results, with the edit rate, to the business owner.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "The business owner has approved the move to level 2 on scorecard evidence, and every write or send tool the task uses at level 2 is at Needs approval; a task whose output a routine posts itself changes no tool setting.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.confirm-unverified-decision.connectors.google-calendar",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.google-calendar)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.confirm-unverified-decision.connectors.gmail",
+                "template": "confirm-unverified-decision",
+                "title": "Confirm the unverified fact behind this decision with Anthropic or the vendor before build (connectors.gmail)",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Find the Unverified mark on the page the decision cites in levelled.json.",
+                    "link": "partner-kit/docs/design.md#72-decision-values"
+                  },
+                  {
+                    "text": "Ask Anthropic or the vendor in writing, using the partner questions list.",
+                    "link": "docs/compendium/12-orgs-and-ownership.md#questions-to-bring-to-anthropic-as-a-partner"
+                  },
+                  {
+                    "text": "Record the answer with its source and level the card again.",
+                    "link": "docs/compendium/08-open-questions.md#questions-most-first-time-builders-miss"
+                  }
+                ],
+                "done_when": "The fact is confirmed in writing with a source, or the decision is changed so it no longer rests on it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.warning-unmanaged-connectors-read-only",
+                "template": "warning-unmanaged-connectors-read-only",
+                "title": "Resolve warning unmanaged-connectors-read-only: make the connectors read-only on an unmanaged device",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain why confidential data on an unmanaged device calls for read-only connectors.",
+                    "link": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation"
+                  },
+                  {
+                    "text": "Leave the task's write tools Blocked at the starting level, as their tool tasks set them, so the connectors are read-only.",
+                    "link": "docs/compendium/06-autonomy.md#how-a-level-is-enforced"
+                  },
+                  {
+                    "text": "When the task moves up a level, keep the write tools Blocked for people on unmanaged devices, or get the customer's written acceptance of the write and set them to Needs approval, never Always allow.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  }
+                ],
+                "done_when": "The write tools are Blocked at the starting level, and the customer's written acceptance is recorded before any of them opens for people on unmanaged devices.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.warning-mail-write-unconfirmed",
+                "template": "warning-mail-write-unconfirmed",
+                "title": "Resolve warning mail-write-unconfirmed: end in a draft, or run the write test first",
+                "part": "A2",
+                "how": [
+                  {
+                    "text": "Write the skill so it ends in a draft the person sends or books (our recommendation), because the sources conflict over whether the Gmail and Google Calendar connectors can send or book.",
+                    "link": "docs/compendium/18-customer-success.md#typical-customer-success-tasks-our-recommendation"
+                  },
+                  {
+                    "text": "In the connector's Tool permissions, leave each Gmail and Google Calendar write tool at the permission this story's tool tasks set, and record it.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#steps"
+                  },
+                  {
+                    "text": "Only if the customer wants the task to send or book: run the runbook's write test in the customer's org, and record the business owner's and the security owner's decision on whether the task may use the tool at Needs approval.",
+                    "link": "starter-kit/runbooks/google-workspace-connectors.md#check-it-worked"
+                  }
+                ],
+                "done_when": "The evals show the task ends in a draft and never sends or books, unless the hand-over record holds a write test that showed the tool and the business owner's and the security owner's decision to use it at Needs approval.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.warning-memory-poisoning-risk",
+                "template": "warning-memory-poisoning-risk",
+                "title": "Resolve warning memory-poisoning-risk: keep memory writes to controlled steps for the task that reads untrusted input",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Explain how untrusted input can poison memory, and that memory on claude.ai is one org-wide switch.",
+                    "link": "docs/compendium/02-persona.md#memory"
+                  },
+                  {
+                    "text": "Keep role knowledge in reviewed skills and build the task so it never writes memory; only controlled steps write it.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#tasks-that-read-input-written-by-outsiders"
+                  },
+                  {
+                    "text": "If the org cannot keep memory writes to controlled steps, ask the Owner to switch memory off org-wide.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#feature-matrix"
+                  }
+                ],
+                "done_when": "The evals show the task writes nothing to memory, its role knowledge lives in reviewed skills, and the org's memory setting is agreed.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.warning-high-cost-ceiling-unconfirmed",
+                "template": "warning-high-cost-ceiling-unconfirmed",
+                "title": "Resolve warning high-cost-ceiling-unconfirmed: confirm the ceiling of a task whose mistakes cost a lot",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Read which cap applied and why in levelled.json, and note that page 06 has no rule for the cost of a mistake.",
+                    "link": "docs/compendium/06-autonomy.md#rules-for-moving-up-a-level"
+                  },
+                  {
+                    "text": "Confirm the cap with the customer, or record a lower ceiling as an override on the card, then level again.",
+                    "link": "partner-kit/docs/design.md#73-rules-plan-fit-and-levelledjson"
+                  }
+                ],
+                "done_when": "The customer has confirmed the ceiling, or a lower ceiling is on the card as an override with a reason and an approver.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-S4.warning-confidential-standard-retention",
+                "template": "warning-confidential-standard-retention",
+                "title": "Resolve warning confidential-standard-retention: set custom retention or record the customer's acceptance",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain that page 10 requires custom retention for confidential data, otherwise local sessions are kept 6 years.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "On Enterprise, set custom retention; on Team, record that the customer accepts standard retention.",
+                    "link": "docs/compendium/10-sensitive-data.md#other-controls"
+                  }
+                ],
+                "done_when": "Custom retention is set, or the customer's acceptance of standard retention is recorded.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "F-twin-foundation",
+        "title": "Twin foundation",
+        "kind": "foundation",
+        "status": "todo",
+        "stories": [
+          {
+            "id": "S-persona-voice",
+            "title": "Persona voice",
+            "statement": "As a Account executive, I want my twin's persona voice in place so that every task story runs safely.",
+            "part": "A1",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "persona.md is filled in from the card's voice section, with a reason for every rule.",
+              "The output style and the system prompt match persona.md.",
+              "The business owner has approved the voice."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-persona-voice.persona-fill",
+                "template": "persona-fill",
+                "title": "Fill in the persona from the kit template, from the card's voice section",
+                "part": "A1",
+                "how": [
+                  {
+                    "text": "Copy the kit's persona template.",
+                    "link": "starter-kit/templates/persona/README.md#fill-it-in"
+                  },
+                  {
+                    "text": "Fill in persona.md section by section from the card's voice, giving the reason for every rule.",
+                    "link": "docs/compendium/02-persona.md#a-persona-template-our-recommendation"
+                  }
+                ],
+                "done_when": "persona.md is filled in with no FILL IN marker left.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-persona-voice.persona-forms",
+                "template": "persona-forms",
+                "title": "Build the output style and the system prompt from the persona",
+                "part": "A1",
+                "how": [
+                  {
+                    "text": "Build each form the role's surfaces need from persona.md.",
+                    "link": "starter-kit/templates/persona/README.md#which-form-goes-where"
+                  },
+                  {
+                    "text": "Change persona.md and both forms in the same pull request, never one alone.",
+                    "link": "starter-kit/templates/persona/README.md#the-rule"
+                  }
+                ],
+                "done_when": "Both forms match persona.md and sit where each surface reads them.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-persona-voice.persona-review",
+                "template": "persona-review",
+                "title": "Have the business owner and a pilot user review the persona voice",
+                "part": "A1",
+                "how": [
+                  {
+                    "text": "Show the reviewers drafts from the twin with the persona in place.",
+                    "link": "docs/compendium/02-persona.md#where-the-persona-lives-on-each-surface"
+                  },
+                  {
+                    "text": "Record what they change and update persona.md and both forms.",
+                    "link": "starter-kit/templates/persona/README.md#the-rule"
+                  }
+                ],
+                "done_when": "The business owner has approved the persona voice.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-connectors-and-identity",
+            "title": "Connectors and identity",
+            "statement": "As a Account executive, I want my twin's connectors and identity in place so that every task story runs safely.",
+            "part": "A3",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "Every connector the role uses is listed with its identity and approver.",
+              "The role's users are in the organisation with the right role."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-connectors-and-identity.warning-hubspot-super-admin-approval",
+                "template": "warning-hubspot-super-admin-approval",
+                "title": "Resolve warning hubspot-super-admin-approval: book the HubSpot approval",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Name the customer's HubSpot Super Admin, or a user with App Marketplace access, in the profile's owners.",
+                    "link": "docs/compendium/11-connectors.md#what-exists-for-our-systems"
+                  },
+                  {
+                    "text": "Book the approval alongside the Claude Owner's.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#getting-people-in-and-setting-roles"
+                  }
+                ],
+                "done_when": "A HubSpot Super Admin, or a user with App Marketplace access, has approved the connector.",
+                "owner_role": "source-system-admin",
+                "owner_name": null,
+                "acting_owner": "Idris Kaye (Operations lead)",
+                "status": "todo"
+              },
+              {
+                "id": "S-connectors-and-identity.identity-team-members",
+                "template": "identity-team-members",
+                "title": "Invite the role's users and set their roles by hand",
+                "part": "A5",
+                "how": [
+                  {
+                    "text": "Invite each user of the role to the organisation.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#getting-people-in-and-setting-roles"
+                  },
+                  {
+                    "text": "Record who is in the role, since the plan has no group to hold them.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#team-plan-no-scim-no-group-targeting"
+                  }
+                ],
+                "done_when": "Every user of the role is in the organisation with the right role, and the list is recorded.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-connectors-and-identity.connector-inventory",
+                "template": "connector-inventory",
+                "title": "List every connector the role uses, its identity and who approves it",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "List the systems each task reads or writes and the connector for each.",
+                    "link": "docs/compendium/11-connectors.md#what-exists-for-our-systems"
+                  },
+                  {
+                    "text": "Record each connector's identity and the person who approves it.",
+                    "link": "docs/playbook/01-engagement-model.md"
+                  }
+                ],
+                "done_when": "Every connector the role uses is listed with its identity and approver.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-connectors-and-identity.connector-review",
+                "template": "connector-review",
+                "title": "Review each connector before it is enabled",
+                "part": "A3",
+                "how": [
+                  {
+                    "text": "Review each connector against the kit's review questions.",
+                    "link": "docs/compendium/11-connectors.md#buying-a-connector-and-reviewing-it"
+                  },
+                  {
+                    "text": "Record the review and any limits it sets.",
+                    "link": "docs/compendium/11-connectors.md#adding-a-connector-that-isnt-in-the-directory"
+                  }
+                ],
+                "done_when": "A security reviewer has checked every connector before it is enabled.",
+                "owner_role": "security",
+                "owner_name": null,
+                "acting_owner": "Idris Kaye (Operations lead)",
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-guardrails-and-settings",
+            "title": "Guardrails and settings",
+            "statement": "As a Account executive, I want my twin's guardrails and settings in place so that every task story runs safely.",
+            "part": "A7",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "The settings, or what replaces them, are in force for the role.",
+              "Compliance has signed off the data policy for each data class."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-guardrails-and-settings.warning-team-no-managed-settings",
+                "template": "warning-team-no-managed-settings",
+                "title": "Resolve warning team-no-managed-settings: put the guardrails in tool permissions and skills",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "List the guardrails that managed settings would have locked.",
+                    "link": "docs/compendium/13-devices.md#team-plan-with-no-device-management"
+                  },
+                  {
+                    "text": "Move each one into a connector tool permission or a skill, and tell the customer what cannot be locked.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#what-a-team-twin-does-not-get"
+                  }
+                ],
+                "done_when": "Each guardrail is enforced by a tool permission or a skill, or listed as not lockable and accepted.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-guardrails-and-settings.warning-confidential-on-team",
+                "template": "warning-confidential-on-team",
+                "title": "Resolve warning confidential-on-team: confirm the lower audit need for confidential data on Team",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Explain what Team lacks for confidential data.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "Get the compliance owner's written confirmation that the lower audit need holds.",
+                    "link": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management"
+                  }
+                ],
+                "done_when": "The compliance owner has confirmed in writing that confidential data on Team is acceptable.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-guardrails-and-settings.settings-none",
+                "template": "settings-none",
+                "title": "Record what the twin relies on in place of a managed-settings baseline",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "List what a baseline would have enforced.",
+                    "link": "docs/compendium/13-devices.md#team-plan-with-no-device-management"
+                  },
+                  {
+                    "text": "Record what replaces each item, or that nothing does.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#what-a-team-twin-does-not-get"
+                  }
+                ],
+                "done_when": "The design lists what replaces the baseline and the customer has accepted it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-guardrails-and-settings.data-policy",
+                "template": "data-policy",
+                "title": "Agree the data policy for each of the role's data classes with compliance",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Take each data class the role's tasks hold through the decision matrix.",
+                    "link": "docs/compendium/10-sensitive-data.md#decision-matrix-by-data-class-our-recommendation-built-from-the-sources-above"
+                  },
+                  {
+                    "text": "Agree the device policy for each class.",
+                    "link": "docs/compendium/13-devices.md#policy-by-data-class-and-device-our-recommendation"
+                  }
+                ],
+                "done_when": "Compliance has signed off the data policy for every data class the role holds.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-guardrails-and-settings.retention-and-feedback-settings",
+                "template": "retention-and-feedback-settings",
+                "title": "Set the org's retention period and its feedback and training-data settings to the data policy",
+                "part": "A7",
+                "how": [
+                  {
+                    "text": "Read the retention the data policy sets for chat, Claude Code and the governance log.",
+                    "link": "docs/compendium/15-governance-and-performance.md#retention-decided"
+                  },
+                  {
+                    "text": "Settle with compliance whether /feedback transcripts may be kept 5 years and, with the Compliance API on, local Claude Code and Cowork sessions 6 years; if not, turn feedback off with DISABLE_FEEDBACK_COMMAND=1 in managed settings and set a custom retention period.",
+                    "link": "docs/compendium/10-sensitive-data.md#questions-to-settle-with-compliance-and-legal"
+                  },
+                  {
+                    "text": "Set the retention period (custom retention is Enterprise only, at least 30 days) and the feedback and training-data settings in the org, and record each value in the customer's engagement folder.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#feature-matrix"
+                  }
+                ],
+                "done_when": "The org's retention period and its feedback and training-data settings match the data policy, and each value is recorded in the customer's engagement folder.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-guardrails-and-settings.spend-limits",
+                "template": "spend-limits",
+                "title": "Set the org's spend limits and name who watches them",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Set the org's spend limit, and on Enterprise a per-user limit for the role's users.",
+                    "link": "docs/compendium/09-plans-and-it-controls.md#spend-and-usage-limits"
+                  },
+                  {
+                    "text": "Name who watches spend and the usage alerts, and record the limits and that person in the customer's engagement folder.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  }
+                ],
+                "done_when": "The org's spend limit, and on Enterprise the per-user limits, are set and recorded, and a named person watches them.",
+                "owner_role": "technical-owner",
+                "owner_name": "Operations lead",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-distribution",
+            "title": "Distribution",
+            "statement": "As a Account executive, I want my twin's distribution in place so that every task story runs safely.",
+            "part": "A9",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "The role plugin reaches the role's users at the current version, and no one else it must not reach."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-distribution.warning-team-no-group-targeting",
+                "template": "warning-team-no-group-targeting",
+                "title": "Resolve warning team-no-group-targeting: keep the role plugin safe for everyone in the org",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Explain that on Team the role plugin goes to everyone.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#team-plan-no-scim-no-group-targeting"
+                  },
+                  {
+                    "text": "Check the role plugin holds nothing other roles must not see.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  }
+                ],
+                "done_when": "The role plugin holds nothing another role must not see, or the customer has chosen Enterprise.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-distribution.role-plugin-build",
+                "template": "role-plugin-build",
+                "title": "Create the role plugin from the kit template",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Copy and rename the role-plugin template.",
+                    "link": "starter-kit/templates/role-plugin/README.md#steps"
+                  },
+                  {
+                    "text": "Add the persona and the skills, and the marketplace entry.",
+                    "link": "docs/compendium/04-distribution-governance.md#recommended-pipeline-our-recommendation"
+                  }
+                ],
+                "done_when": "The role plugin is in the marketplace and its tests pass.",
+                "owner_role": "skill-engineer",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-distribution.distribute-everyone",
+                "template": "distribute-everyone",
+                "title": "Publish the role plugin to the whole organisation",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Publish the role plugin for every member.",
+                    "link": "starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member"
+                  },
+                  {
+                    "text": "Tell the other roles the plugin is not meant for them.",
+                    "link": "docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills"
+                  }
+                ],
+                "done_when": "Every member can install the role plugin and the role's users have it.",
+                "owner_role": "technical-owner",
+                "owner_name": "Idris Kaye (Operations lead)",
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-governance-log",
+            "title": "Governance log",
+            "statement": "As a Account executive, I want my twin's governance log in place so that every task story runs safely.",
+            "part": "A9",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "What is logged for the twin, and where, is agreed and checked."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-governance-log.warning-team-no-governance-log",
+                "template": "warning-team-no-governance-log",
+                "title": "Resolve warning team-no-governance-log: record use without the governance hook",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Explain that the governance log is a Claude Code hook a Team twin on the web does not get.",
+                    "link": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management"
+                  },
+                  {
+                    "text": "Record use from the usage dashboard and the source systems' own audit instead.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "The design says what is recorded instead of the governance log, and the customer has accepted it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-governance-log.warning-team-no-audit-log",
+                "template": "warning-team-no-audit-log",
+                "title": "Resolve warning team-no-audit-log: rely on the source systems' audit logs",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Explain that Team has no audit log and no Compliance API.",
+                    "link": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management"
+                  },
+                  {
+                    "text": "Confirm each source system's own audit covers what compliance needs.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "Compliance has accepted the source systems' audit in place of Claude's audit log.",
+                "owner_role": "compliance",
+                "owner_name": "Tomas Reyes (Finance lead)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-governance-log.governance-without-hook",
+                "template": "governance-without-hook",
+                "title": "Record what is logged for this twin without the governance hook",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "List what the plan and surface record without the hook.",
+                    "link": "docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management"
+                  },
+                  {
+                    "text": "Write it into the design and get the customer's acceptance.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  }
+                ],
+                "done_when": "The design says what is logged for the twin and the customer has accepted it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-governance-log.source-audit",
+                "template": "source-audit",
+                "title": "Turn on the source systems' own audit for the twin's writes",
+                "part": "A9",
+                "how": [
+                  {
+                    "text": "Check each system the twin writes keeps an audit of changes.",
+                    "link": "docs/compendium/15-governance-and-performance.md#what-each-source-records"
+                  },
+                  {
+                    "text": "Turn it on where it is off and record how long it is kept.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  }
+                ],
+                "done_when": "Every system the twin writes keeps an audit of its changes.",
+                "owner_role": "source-system-admin",
+                "owner_name": null,
+                "acting_owner": "Idris Kaye (Operations lead)",
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-memory-policy",
+            "title": "Memory policy",
+            "statement": "As a Account executive, I want my twin's memory policy in place so that every task story runs safely.",
+            "part": "A6",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "The memory policy is written down and in force."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-memory-policy.memory-policy",
+                "template": "memory-policy",
+                "title": "Write down the role's memory policy",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Copy the kit's memory-policy template and decide what the twin may remember for the role and what it must not.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#what-the-twin-may-remember-and-what-it-must-not"
+                  },
+                  {
+                    "text": "Name who can switch memory on or off for the org.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#who-can-switch-memory-on-or-off-for-the-org"
+                  },
+                  {
+                    "text": "Write the policy into the design and the persona.",
+                    "link": "starter-kit/templates/persona/README.md#fill-it-in"
+                  }
+                ],
+                "done_when": "The memory policy is written down and the business owner has approved it.",
+                "owner_role": "solution-architect",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-memory-policy.memory-on",
+                "template": "memory-on",
+                "title": "Tell the pilot users what memory keeps and how to clear it",
+                "part": "A6",
+                "how": [
+                  {
+                    "text": "Explain what personal memory keeps and which tasks keep it off.",
+                    "link": "docs/compendium/02-persona.md#memory"
+                  },
+                  {
+                    "text": "Show the pilot users how to see and clear what it keeps.",
+                    "link": "starter-kit/templates/pilot/memory-policy.md#what-pilot-users-are-told"
+                  }
+                ],
+                "done_when": "Every pilot user knows what memory keeps and how to clear it.",
+                "owner_role": "change-and-enablement-lead",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          },
+          {
+            "id": "S-pilot-rollout-and-scorecard",
+            "title": "Pilot rollout and scorecard",
+            "statement": "As a Account executive, I want my twin's pilot rollout and scorecard in place so that every task story runs safely.",
+            "part": "A8",
+            "in_pilot": true,
+            "priority": null,
+            "status": "todo",
+            "fields": {
+              "plan": "team",
+              "device": "unmanaged",
+              "plugin_name": "twin-account-executive",
+              "distribution": "everyone",
+              "settings_baseline": "undecided",
+              "governance_log": "no"
+            },
+            "acceptance": [
+              "The pilot users are trained, the baseline is recorded, and the first scorecard is reviewed."
+            ],
+            "gated_by": [],
+            "tasks": [
+              {
+                "id": "S-pilot-rollout-and-scorecard.pilot-users",
+                "template": "pilot-users",
+                "title": "Name the pilot users and agree the pilot dates",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Choose five to ten pilot users in the role.",
+                    "link": "docs/playbook/01-engagement-model.md"
+                  },
+                  {
+                    "text": "Agree the start and review dates with the business owner.",
+                    "link": "docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often"
+                  }
+                ],
+                "done_when": "The pilot users and dates are agreed and recorded.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-pilot-rollout-and-scorecard.pilot-baseline",
+                "template": "pilot-baseline",
+                "title": "Record the baseline time for each pilot task before the pilot starts",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Take each pilot story's baseline from its fields table.",
+                    "link": "docs/playbook/04-stories.md#story-template"
+                  },
+                  {
+                    "text": "Confirm it with the pilot users before they start.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  }
+                ],
+                "done_when": "Every pilot task has a baseline agreed with its users.",
+                "owner_role": "consultant",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-pilot-rollout-and-scorecard.pilot-scorecard",
+                "template": "pilot-scorecard",
+                "title": "Set up the monthly scorecard for the twin",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Copy the kit's scorecard template and choose the adoption, quality, value and safety measures for each task.",
+                    "link": "starter-kit/templates/pilot/scorecard.md#per-task"
+                  },
+                  {
+                    "text": "Take each measure as the compendium describes.",
+                    "link": "docs/compendium/15-governance-and-performance.md#measuring-performance"
+                  },
+                  {
+                    "text": "Book the monthly review with the business owner, and record its decision on the scorecard.",
+                    "link": "starter-kit/templates/pilot/scorecard.md#decision-this-month"
+                  }
+                ],
+                "done_when": "The first monthly scorecard has been reviewed with the business owner.",
+                "owner_role": "business-owner",
+                "owner_name": "Rhea Voss (Sales director)",
+                "acting_owner": null,
+                "status": "todo"
+              },
+              {
+                "id": "S-pilot-rollout-and-scorecard.pilot-training",
+                "template": "pilot-training",
+                "title": "Train the pilot users and tell them how to report a failure",
+                "part": "A8",
+                "how": [
+                  {
+                    "text": "Run a short session on what the twin does, at what level, and what it never does, from the kit's session outline.",
+                    "link": "starter-kit/templates/pilot/pilot-training.md#part-1-session-outline"
+                  },
+                  {
+                    "text": "Give the pilot users one place to report a failure or a wrong draft, with the kit's report form.",
+                    "link": "starter-kit/templates/pilot/pilot-training.md#where-reports-go"
+                  }
+                ],
+                "done_when": "Every pilot user has been trained and knows where to report a failure.",
+                "owner_role": "change-and-enablement-lead",
+                "owner_name": null,
+                "acting_owner": null,
+                "status": "todo"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "spikes": [
+    {
+      "id": "SP-OQ-1",
+      "kind": "spike",
+      "title": "Sam wants the morning list (S1) waiting when he opens the laptop, without starting it ('Ideally it would be waiting…",
+      "question": "Sam wants the morning list (S1) waiting when he opens the laptop, without starting it ('Ideally it would be waiting for me when I open the laptop'). Today he starts it himself every morning. What would run it first thing: a scheduled run on his own machine, or a routine in the cloud?",
+      "blocks": [],
+      "owner": "Idris Kaye",
+      "due": "2026-12-04",
+      "status": "todo"
+    },
+    {
+      "id": "SP-OQ-2",
+      "kind": "spike",
+      "title": "Sam keeps deals in his own sheet that are not in HubSpot yet.",
+      "question": "Sam keeps deals in his own sheet that are not in HubSpot yet. Should they move into HubSpot, and when? Until then the twin reads both.",
+      "blocks": [],
+      "owner": "Rhea Voss",
+      "due": "2026-12-11",
+      "status": "todo"
+    }
+  ],
+  "retired": []
+}

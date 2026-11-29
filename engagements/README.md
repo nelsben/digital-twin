@@ -8,8 +8,9 @@ Each customer gets one folder here: `engagements/<customer>/`. It holds the cust
 |---|---|
 | [sample-pe/](sample-pe/README.md) | The Enterprise path for a private-equity deal team: Enterprise plan, ZDR, soft walls between teams, managed devices. |
 | [sample-team-cs/](sample-team-cs/README.md) | The Team path for a customer-success team: Team plan, unmanaged devices, and what is lost on Team. |
+| [sample-fernhill/](sample-fernhill/README.md) | The seller path on Team: account executives on HubSpot, a side sheet, Gmail and Slack; the Assess phase of a worked engagement, from interview notes to the dashboard. |
 
-Both are fictional: every company, person and figure in them is invented. A real customer's names and data never go into a `sample-*` folder.
+All three are fictional: every company, person and figure in them is invented. A real customer's names and data never go into a `sample-*` folder.
 
 ## Starting a real customer folder
 

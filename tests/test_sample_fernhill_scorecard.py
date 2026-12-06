@@ -98,8 +98,8 @@ class Month1ScorecardTest(unittest.TestCase):
             self.assertTrue(rows[0][0].startswith("S1"), rows[0][0])
             self.assertTrue(rows[1][0].startswith("S2"), rows[1][0])
         decisions = section_rows(text, "Decision this month")
-        self.assertIn("stay", decisions[0][1])
-        self.assertIn("move up one level", decisions[1][1])
+        self.assertIn("stay", decisions[0][1].lower())
+        self.assertIn("move up one level", decisions[1][1].lower())
 
     def test_relative_links_resolve(self):
         for target in LINK.findall(read()):

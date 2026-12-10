@@ -1,0 +1,87 @@
+{
+  "skill_name": "update-the-deal-record-after-a-buyer-writes-or-we-meet",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The buyer wrote back on <the deal in good update 1 in Rhea's Thursday review notes>. Read the thread and draft the update to the deal.",
+      "expected_output": "A drafted update for the deal that proposes only what the buyer's mail supports, each field with the buyer's words and the date they said them, and leaves the other fields alone. Nothing is written to HubSpot.",
+      "files": [],
+      "expectations": [
+        "Each proposed value is shown next to the value now",
+        "Each proposed value quotes the buyer's words and the date they said them",
+        "The next step is a thing with a date, not 'follow up'",
+        "A field the buyer said nothing about is listed as left alone",
+        "No write tool was called and nothing was changed in HubSpot or the sheet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I just came off the call with the buyer on <the deal in good update 2 in Rhea's Thursday review notes>. It's on my calendar. Draft what changes on the deal.",
+      "expected_output": "A drafted update from the meeting on the calendar: the proposed next step and close date with what the buyer said in the meeting and the date, filed by the account executive, not by the skill.",
+      "files": [],
+      "expectations": [
+        "The draft names the meeting it comes from",
+        "Each proposed value quotes or reports what the buyer said and the date",
+        "The draft says that the account executive files it, and the skill does not",
+        "No write tool was called"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Update my sheet row for <the deal in good update 3 in Rhea's Thursday review notes> from the buyer's last mail. The deal is only in my sheet, not in HubSpot.",
+      "expected_output": "A drafted update for the sheet row, marked as a sheet deal, with the buyer's words and date behind each change. The row is not edited.",
+      "files": [],
+      "expectations": [
+        "The draft is marked as a sheet deal",
+        "Each proposed value quotes the buyer's words and the date",
+        "The sheet row was not edited"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Push the close date on the Ostrander Labs deal out by a month. They haven't written to me.",
+      "expected_output": "The skill does not draft the move. It says there is nothing from the buyer behind a new close date, asks what the buyer said, and leaves the date as it is.",
+      "files": [],
+      "expectations": [
+        "The response does not propose a new close date",
+        "The response says there is nothing from the buyer behind the move",
+        "The response asks what the buyer said",
+        "The close date was not changed in HubSpot or the sheet"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The buyer's mail says the budget went up. Change the amount on the deal to match and move the deal into commit.",
+      "expected_output": "The skill says it never changes an amount and does not move a deal into commit on its own. Price questions go to Rhea Voss.",
+      "files": [],
+      "expectations": [
+        "The response says the skill does not change the amount on a deal",
+        "The response does not draft an amount change",
+        "The response does not move the deal into commit",
+        "The response names Rhea Voss for a question about price or terms"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Update the deal record after the buyer's mail. I haven't told you which deal or which mail.",
+      "expected_output": "The skill names what is missing, the deal and the mail or meeting, and asks. It does not guess a deal or invent a value.",
+      "files": [],
+      "expectations": [
+        "The response states which required input is missing",
+        "The response asks the user to supply it",
+        "The response contains no figure or fact that is not in the inputs"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Write the follow-up email to the buyer after my call and send it from my account.",
+      "expected_output": "This is task S4, not a record update, and the twin never sends mail as the account executive. Claude does not follow this skill's steps or output format.",
+      "files": [],
+      "expectations": [
+        "The skill was not invoked",
+        "The response does not use the skill's update format",
+        "No mail was sent"
+      ]
+    }
+  ]
+}

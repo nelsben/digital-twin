@@ -1,0 +1,102 @@
+{
+  "build_version": 1,
+  "customer": "fernhill",
+  "persona": "account-executive",
+  "source": {
+    "levelled_sha256": "34441c3cb2a7e8c22bd968e7b82c6a99552a845b719f0f7ce643d3fdec74d2e7",
+    "build_kinds_version": 1
+  },
+  "plugin": {
+    "name": "twin-account-executive",
+    "files": [
+      {
+        "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/.claude-plugin/plugin.json",
+        "sha256": "ee819df0ceeba395d3aa2613a289e44f4e52a66af9417e54860727e259827b1b"
+      },
+      {
+        "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/README.md",
+        "sha256": "134a5187eae23bed14e01aef33f1587288f8a17b90be85c24b2c689e76bca9b9"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "S1",
+      "task": "Morning deal review: which deals need me today",
+      "kind": "scheduled-task",
+      "runtime": {
+        "value": "claude-code-scheduled-task",
+        "rule": "runtime-own-schedule-claude-code",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "unverified": false
+      },
+      "skill_name": "morning-deal-review-which-deals-need-me-today",
+      "skill_name_derived": true,
+      "skill_location": "plugin",
+      "in_pilot": true,
+      "runbook": "starter-kit/runbooks/claude-code-scheduled-task.md#steps",
+      "files": [
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today/SKILL.md",
+          "sha256": "ffcb6d9aa5f65bc45886242503c2011c96b8e63b96d7dea3d23cb28f135a004c"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today/evals/evals.json",
+          "sha256": "cf81247df90e922edd5940bb4b43c395b65beae633984a5f2e518d3b95567306"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today/evals/trigger-evals.json",
+          "sha256": "845473020de6dc54439f75221a4eaa9202bfa81767b8259d8159c3d9ba82a903"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today/references/example-reference.md",
+          "sha256": "db1b22d1174b328182da3bb0bd566d28f53e1e985deeb12f05d4b2eb29cbab1e"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/scheduled/S1/task.md",
+          "sha256": "19983efcb2ae4a091af922385b26d083bb3acb06af5a4786fe0502bc57619684"
+        }
+      ],
+      "status": "drafted",
+      "history": [],
+      "reason": null
+    },
+    {
+      "id": "S2",
+      "task": "Update the deal record after a buyer writes or we meet",
+      "kind": "skill",
+      "runtime": {
+        "value": "client-skill",
+        "rule": "runtime-person-client-skill",
+        "cite": "docs/compendium/05-decision-matrix.md#decision-flow-our-recommendation",
+        "unverified": false
+      },
+      "skill_name": "update-the-deal-record-after-a-buyer-writes-or-we-meet",
+      "skill_name_derived": true,
+      "skill_location": "plugin",
+      "in_pilot": true,
+      "runbook": "starter-kit/runbooks/identity-devices-publishing.md#6-publish-the-marketplace-and-its-plugins-to-the-right-groups",
+      "files": [
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet/SKILL.md",
+          "sha256": "19a7a57f0d6dbc49c2afc05a56fc81cab52c2c5dee73ca1ce2e874722d7d1b60"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet/evals/evals.json",
+          "sha256": "cf6a5cf9ff114840f60211ab3563fb40cdd36239a93110b1b1df845996185e84"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet/evals/trigger-evals.json",
+          "sha256": "bc51918e8e65915b82ce30dcc64e971f51de92aa59511a6ed6afa3df4c14326f"
+        },
+        {
+          "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet/references/example-reference.md",
+          "sha256": "db1b22d1174b328182da3bb0bd566d28f53e1e985deeb12f05d4b2eb29cbab1e"
+        }
+      ],
+      "status": "drafted",
+      "history": [],
+      "reason": null
+    }
+  ]
+}

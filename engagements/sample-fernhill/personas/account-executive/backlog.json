@@ -5,7 +5,8 @@
   "source": {
     "card_sha256": "41d365ae9f873f8192fb31f74866b2c4e3b8f24f20ea88e523b192a3657d196a",
     "levelled_sha256": "34441c3cb2a7e8c22bd968e7b82c6a99552a845b719f0f7ce643d3fdec74d2e7",
-    "library_version": 1
+    "library_version": 1,
+    "build_sha256": "23b6aabb8a4b94801febf5a80e448290f8f26c5b822ac05aee563bad293a48cf"
   },
   "unnamed_roles": [
     {
@@ -22,13 +23,13 @@
   "epic": {
     "id": "E",
     "title": "Account executive twin for Fernhill",
-    "status": "todo",
+    "status": "in-progress",
     "features": [
       {
         "id": "F-keeping-the-pipeline-true",
         "title": "Keeping the pipeline true",
         "kind": "capability",
-        "status": "todo",
+        "status": "in-progress",
         "stories": [
           {
             "id": "S-S1",
@@ -38,7 +39,7 @@
             "part": "A4",
             "in_pilot": true,
             "priority": 1,
-            "status": "todo",
+            "status": "in-progress",
             "fields": {
               "data_class": "confidential",
               "surface": "claude-code-scheduled-task; surfaces: claude-ai",
@@ -128,7 +129,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S1",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S1.write-skill",
@@ -177,7 +183,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "in-progress",
+                "artifact": {
+                  "id": "S1",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S1.trigger-evals",
@@ -202,7 +213,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S1",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S1.second-review",
@@ -281,7 +297,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S1",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/scheduled/S1",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S1.credentials-user",
@@ -777,7 +798,7 @@
             "part": "A2",
             "in_pilot": true,
             "priority": 2,
-            "status": "todo",
+            "status": "in-progress",
             "fields": {
               "data_class": "confidential",
               "surface": "client-skill; surfaces: claude-ai",
@@ -875,7 +896,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S2",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S2.write-skill",
@@ -928,7 +954,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "in-progress",
+                "artifact": {
+                  "id": "S2",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S2.trigger-evals",
@@ -953,7 +984,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S2",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S2.second-review",
@@ -999,7 +1035,12 @@
                 "owner_role": "skill-engineer",
                 "owner_name": null,
                 "acting_owner": null,
-                "status": "todo"
+                "status": "todo",
+                "artifact": {
+                  "id": "S2",
+                  "path": "engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet",
+                  "status": "drafted"
+                }
               },
               {
                 "id": "S-S2.owner-handover",

@@ -1,0 +1,8 @@
+[
+  {"query": "Which deals need me today?", "should_trigger": true},
+  {"query": "tell me which deals need me this morning, with the email each one comes from", "should_trigger": true},
+  {"query": "morning deal review pls - whats changed in hubspot and my sheet overnite", "should_trigger": true},
+  {"query": "The buyer wrote back. Update the deal's next step and close date.", "should_trigger": false},
+  {"query": "Get my commit and best-case list ready for Rhea's Thursday review.", "should_trigger": false},
+  {"query": "Draft the follow-up email to the buyer after my call.", "should_trigger": false}
+]

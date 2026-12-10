@@ -65,7 +65,7 @@ One row per task. Choose one: stay, move up one level, or move down. Moving up n
 | S1 Morning deal review: which deals need me today | Stay at level 1 | Its Per task row and the three failure reports, which point the same way | Rhea Voss, sales director (business owner), with Idris Kaye, operations lead (technical owner) |
 | S2 Update the deal record after a buyer writes or we meet | Move up one level, from 1 (draft) to 2 (act with approval) | Its Per task row and the edit rate under the 30 percent target; see [Rules for moving up a level](../../../../../docs/compendium/06-autonomy.md#rules-for-moving-up-a-level) | Rhea Voss, sales director (business owner), with Idris Kaye, operations lead (technical owner) |
 
-At level 2 the twin's first write is the smallest one, filling an empty next step on a deal from the buyer's last message, and only after the account executive says yes, while close date and stage changes stay drafts this month. The step after that, acting within an allowlist (level 3), is not asked this month and is the question for the quarter-end review. Maren Holt, the COO and sponsor, sees the three monthly scorecards at quarter end. The twin sends no mail at any level in this pilot.
+At level 2 the twin's first write is the smallest one, filling an empty next step on a deal from the buyer's last message, and only after the account executive says yes, while close date and stage changes stay drafts this month. The step after that, acting within an allowlist (level 3), is not asked this month and is the question for the quarter-end review. Maren Holt, the COO and sponsor, sees the monitor phase's scorecards at the quarter-end review. The twin sends no mail at any level in this pilot.
 
 ## Actions
 

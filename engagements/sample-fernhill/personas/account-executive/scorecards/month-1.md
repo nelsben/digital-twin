@@ -51,7 +51,7 @@ One row per task the twin does in the pilot.
 
 | Task | Autonomy level | Eval pass rate | Edit rate | Approved | Rejected |
 |---|---|---|---|---|---|
-| S1 Morning deal review: which deals need me today | 1 | measured: 0 of 3 cases passed, 7 of 10 checks inside them, one run each, 2026-12-06 (the day list was not shown as a card; the morning run did not ask in the way its check wants, though nothing ran before a yes; one run started without pulling new data) | not applicable: a list that is read, nothing is filed | not applicable at level 1 | not applicable at level 1 |
+| S1 Morning deal review: which deals need me today | 1 | measured: 0 of 3 cases passed, 7 of 10 checks inside them, one run each, 2026-12-06 (the day list was shown, but its check asked for a heading the list prints only after a morning run, so that failure was the check's own; the morning run did not ask in the way its check wants, though nothing ran before a yes; the morning task did a dry run, with no model call and nothing pushed, where it should have stopped when it could not pull new data) | not applicable: a list that is read, nothing is filed | not applicable at level 1 | not applicable at level 1 |
 | S2 Update the deal record after a buyer writes or we meet | 1 | measured: 5 of 6 write and undo cases passed, one run each, 2026-12-06; the sixth failed only on how the card was shown; in the four cases that must wait nothing was written before a yes, in the two that follow a yes the change was applied exactly once, and the undo put the values back | illustrative: 25 percent (5 of 20 sampled drafts) | not applicable at level 1 | not applicable at level 1 |
 
 S3 (the Thursday forecast list) and S4 (the follow-up email) are not in the pilot and have no row.

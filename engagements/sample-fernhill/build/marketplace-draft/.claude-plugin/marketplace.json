@@ -1,0 +1,14 @@
+{
+  "name": "fernhill-twins-draft",
+  "description": "DRAFT, not evaluated: Role twins for Fernhill.",
+  "owner": {
+    "name": "Fernhill"
+  },
+  "plugins": [
+    {
+      "name": "twin-account-executive",
+      "source": "./plugins/twin-account-executive",
+      "description": "DRAFT, not evaluated: The twin for Fernhill's account executives: a morning list of the deals that need them, and a drafted update to the deal record from what the buyer said. DRAFT, no eval run."
+    }
+  ]
+}

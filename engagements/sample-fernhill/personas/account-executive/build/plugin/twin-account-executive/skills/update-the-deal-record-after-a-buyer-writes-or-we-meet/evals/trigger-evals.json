@@ -1,0 +1,8 @@
+[
+  {"query": "The buyer wrote back. Update the deal's next step and close date from what they said.", "should_trigger": true},
+  {"query": "just got off the call, can you sort the hubspot deal - next step and close date", "should_trigger": true},
+  {"query": "Keep the record true after this mail: draft what changes on the deal in HubSpot or in my sheet.", "should_trigger": true},
+  {"query": "Which deals need me today?", "should_trigger": false},
+  {"query": "Get my commit and best-case list ready for Rhea's Thursday review.", "should_trigger": false},
+  {"query": "Draft the follow-up email to the buyer after my call.", "should_trigger": false}
+]

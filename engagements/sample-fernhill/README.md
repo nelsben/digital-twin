@@ -24,7 +24,7 @@ The figures are illustrative. The four tasks add up to 7 hours a week for each a
 | [personas/account-executive/interviews/2026-11-25-sales-director.md](personas/account-executive/interviews/2026-11-25-sales-director.md) | Follow-up notes: the sales director (S1, S2, S3) | Done |
 | [personas/account-executive/scorecards/month-1.md](personas/account-executive/scorecards/month-1.md) | The first monthly scorecard: month 1 of the monitor phase, a simulated month | Done; simulated |
 
-The four files below are generated from the card; none is written by hand. Regenerate them with:
+The first four files below are generated from the card; none is written by hand. The last two rows are made by a command and, for the drafted skills, finished by a person. Regenerate the first four with:
 
 ```
 python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py all engagements/sample-fernhill/personas/account-executive --date 2026-11-29
@@ -36,5 +36,7 @@ python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py all engageme
 | [personas/account-executive/backlog.json](personas/account-executive/backlog.json) | The generated backlog; a person edits only a task's `status` | Command |
 | [personas/account-executive/backlog.md](personas/account-executive/backlog.md) | The same backlog, readable | Command |
 | [personas/account-executive/dashboard.html](personas/account-executive/dashboard.html) | One self-contained status page | Command |
+| [personas/account-executive/build/](personas/account-executive/build/) | The build: `build.json` and the two drafted pilot skills (S1 morning deal review, S2 update the deal record) with their evals and references, the S1 scheduled-task sheet and the role plugin's manifest; both artifacts are at drafted | Command, then a person drafts the files: `python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py build engagements/sample-fernhill/personas/account-executive`, then `build` again once no `FILL IN` is left; `cli.py check engagements/sample-fernhill/personas/account-executive` must exit 0 |
+| [build/](build/) | The draft package: `marketplace-draft/`, `bundles-draft/` and [deploy.md](build/deploy.md), the deploy checklist | Command: `python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py package engagements/sample-fernhill --include-drafts` (run it after `all`, so the checklist has this persona's steps) |
 
-Not here yet: no `build/` folder, no evals run and no package. The scorecard's measured cells come from runs of the reference seller plugin outside this repo, not from a build of this twin. The sales director's own work (rolling the team's lists into one forecast) is a second persona, later.
+Not here yet: no eval has been run on this twin, so no artifact is evals-passing; the build is at drafted for S1 and S2, and S3 and S4 are not built. The package is a draft, made with `--include-drafts`, and records nothing. The scorecard's measured cells come from runs of the reference seller plugin outside this repo, not from a build of this twin. The sales director's own work (rolling the team's lists into one forecast) is a second persona, later.

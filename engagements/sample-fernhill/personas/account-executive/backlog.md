@@ -2,7 +2,7 @@
 
 Generated from card.json and levelled.json by `python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py backlog engagements/sample-fernhill/personas/account-executive`; never edit it by hand. To mark a task, change only its status in backlog.json, then run the command again.
 
-Status: todo. 3 features, 11 stories, 126 tasks. Task marks: `[ ]` todo, `[~]` in progress, `[x]` done.
+Status: in-progress. 3 features, 11 stories, 126 tasks. Task marks: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 Roles with no named person: security, 1 task, acting owner Idris Kaye (Operations lead); source-system-admin, 3 tasks, acting owner Idris Kaye (Operations lead).
 
@@ -10,13 +10,13 @@ Stories ready to build: 4 of 4.
 
 ## F-keeping-the-pipeline-true: Keeping the pipeline true
 
-Kind: capability. Status: todo. 3 stories.
+Kind: capability. Status: in-progress. 3 stories.
 
 ### S-S1: Morning deal review: which deals need me today
 
 As a account executive, I want my twin to tell me each morning which deals need me today and why, with the email or the meeting it comes from so that I spend that first half hour selling instead of reading.
 
-Part A4. In pilot: yes. Priority: 1. Status: todo.
+Part A4. In pilot: yes. Priority: 1. Status: in-progress.
 
 | Field | Value |
 |---|---|
@@ -58,7 +58,8 @@ Ready to build: yes
   2. Put the eval cases in the files the kit expects, next to the skill. See [starter-kit/docs/authoring-skills.md#the-eval-files](../../../../starter-kit/docs/authoring-skills.md#the-eval-files).
   3. Run the evals once before any skill exists and keep the failing baseline. See [docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate](../../../../docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate).
   - Done when: Every acceptance criterion has at least one eval, and the evals run and fail without the skill.
-- [ ] **S-S1.write-skill** Write the skill from the kit template until the evals pass (owner: skill-engineer, part A2)
+  - Artifact: S1, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today
+- [~] **S-S1.write-skill** Write the skill from the kit template until the evals pass (owner: skill-engineer, part A2)
   1. Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime. See [starter-kit/templates/skill/README.md#copy-it](../../../../starter-kit/templates/skill/README.md#copy-it).
   2. Rename the copy to the skill's name. See [starter-kit/templates/skill/README.md#rename-it](../../../../starter-kit/templates/skill/README.md#rename-it).
   3. Fill in the description and the body, then rerun the evals until they pass. See [starter-kit/templates/skill/README.md#fill-it-in](../../../../starter-kit/templates/skill/README.md#fill-it-in).
@@ -69,11 +70,13 @@ Ready to build: yes
   8. On claude-code-scheduled-task, put the skill where Claude Code loads skills: the project's .claude/skills folder or a plugin (Unverified: no compendium page says which of these a scheduled task loads). See [docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills](../../../../docs/compendium/04-distribution-governance.md#how-each-surface-gets-skills).
   9. On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills). See [docs/compendium/05-decision-matrix.md#the-options](../../../../docs/compendium/05-decision-matrix.md#the-options).
   - Done when: The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.
+  - Artifact: S1, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today
 - [ ] **S-S1.trigger-evals** Write and run the trigger evals for the skill (owner: skill-engineer, part A8)
   1. Install skill-creator where the evals run. See [starter-kit/docs/authoring-skills.md#install-skill-creator](../../../../starter-kit/docs/authoring-skills.md#install-skill-creator).
   2. Write prompts that should and should not start the skill, as trigger evals. See [starter-kit/docs/authoring-skills.md#the-eval-files](../../../../starter-kit/docs/authoring-skills.md#the-eval-files).
   3. Run the trigger evals and tighten the description until they pass. See [docs/compendium/03-skills-authoring.md#writing-a-good-description](../../../../docs/compendium/03-skills-authoring.md#writing-a-good-description).
   - Done when: The skill starts on every should-trigger prompt and on none of the should-not prompts.
+  - Artifact: S1, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/morning-deal-review-which-deals-need-me-today
 - [ ] **S-S1.second-review** Have a second person review the skill and its evals (owner: skill-owner, Rhea Voss, part A8)
   1. Open a pull request with the skill and its evals. See [docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often](../../../../docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often).
   2. Have someone other than the author review it against the definition of done. See [docs/playbook/04-stories.md#definition-of-done](../../../../docs/playbook/04-stories.md#definition-of-done).
@@ -90,6 +93,7 @@ Ready to build: yes
   3. Run it once by hand and check the result and its run history. See [starter-kit/runbooks/claude-code-scheduled-task.md#check-it-worked](../../../../starter-kit/runbooks/claude-code-scheduled-task.md#check-it-worked).
   4. Hand it over, with where the run history lives so missed or failed runs can be found. See [starter-kit/runbooks/claude-code-scheduled-task.md#hand-over](../../../../starter-kit/runbooks/claude-code-scheduled-task.md#hand-over).
   - Done when: The scheduled task has run once on its schedule and its run history shows the result.
+  - Artifact: S1, drafted, engagements/sample-fernhill/personas/account-executive/build/scheduled/S1
 - [ ] **S-S1.credentials-user** Confirm the scheduled task runs under the task owner's own login and connectors (owner: technical-owner, Idris Kaye (Operations lead), part A5)
   1. Check the task owner's own connectors are connected where the scheduled task runs. See [docs/compendium/11-connectors.md#what-exists-for-our-systems](../../../../docs/compendium/11-connectors.md#what-exists-for-our-systems).
   2. Record that the task acts as that person, so its changes appear under that person's name. See [docs/compendium/15-governance-and-performance.md#what-each-source-records](../../../../docs/compendium/15-governance-and-performance.md#what-each-source-records).
@@ -191,7 +195,7 @@ Ready to build: yes
 
 As a account executive, I want my twin to suggest the next step and the close date from what the buyer last said, and make the change in HubSpot or my sheet when I say yes so that Rhea's forecast is right without me spending Friday afternoon cleaning up.
 
-Part A2. In pilot: yes. Priority: 2. Status: todo.
+Part A2. In pilot: yes. Priority: 2. Status: in-progress.
 
 | Field | Value |
 |---|---|
@@ -238,7 +242,8 @@ Ready to build: yes
   2. Put the eval cases in the files the kit expects, next to the skill. See [starter-kit/docs/authoring-skills.md#the-eval-files](../../../../starter-kit/docs/authoring-skills.md#the-eval-files).
   3. Run the evals once before any skill exists and keep the failing baseline. See [docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate](../../../../docs/compendium/03-skills-authoring.md#evaluate-first-then-iterate).
   - Done when: Every acceptance criterion has at least one eval, and the evals run and fail without the skill.
-- [ ] **S-S2.write-skill** Write the skill from the kit template until the evals pass (owner: skill-engineer, part A2)
+  - Artifact: S2, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet
+- [~] **S-S2.write-skill** Write the skill from the kit template until the evals pass (owner: skill-engineer, part A2)
   1. Copy the kit's skill template into the role plugin's skills folder, the one source of the skill for every runtime. See [starter-kit/templates/skill/README.md#copy-it](../../../../starter-kit/templates/skill/README.md#copy-it).
   2. Rename the copy to the skill's name. See [starter-kit/templates/skill/README.md#rename-it](../../../../starter-kit/templates/skill/README.md#rename-it).
   3. Fill in the description and the body, then rerun the evals until they pass. See [starter-kit/templates/skill/README.md#fill-it-in](../../../../starter-kit/templates/skill/README.md#fill-it-in).
@@ -250,11 +255,13 @@ Ready to build: yes
   9. On claude-tag-routine, give the routine the skill as its instructions (Unverified: no compendium page says whether a Claude Tag routine loads org skills). See [docs/compendium/05-decision-matrix.md#the-options](../../../../docs/compendium/05-decision-matrix.md#the-options).
   10. Make the skill keep these rules from the interviews, in the interviewee's words: Never move a close date without telling me why.; It never changes an amount, and it never moves a deal into commit without the rep saying so.. See [partner-kit/docs/design.md#42-persona-card-cardjson](../../../../partner-kit/docs/design.md#42-persona-card-cardjson).
   - Done when: The skill sits in the role plugin, it is where the task's runtime loads it from, and every eval for the story passes.
+  - Artifact: S2, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet
 - [ ] **S-S2.trigger-evals** Write and run the trigger evals for the skill (owner: skill-engineer, part A8)
   1. Install skill-creator where the evals run. See [starter-kit/docs/authoring-skills.md#install-skill-creator](../../../../starter-kit/docs/authoring-skills.md#install-skill-creator).
   2. Write prompts that should and should not start the skill, as trigger evals. See [starter-kit/docs/authoring-skills.md#the-eval-files](../../../../starter-kit/docs/authoring-skills.md#the-eval-files).
   3. Run the trigger evals and tighten the description until they pass. See [docs/compendium/03-skills-authoring.md#writing-a-good-description](../../../../docs/compendium/03-skills-authoring.md#writing-a-good-description).
   - Done when: The skill starts on every should-trigger prompt and on none of the should-not prompts.
+  - Artifact: S2, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet
 - [ ] **S-S2.second-review** Have a second person review the skill and its evals (owner: skill-owner, Rhea Voss, part A8)
   1. Open a pull request with the skill and its evals. See [docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often](../../../../docs/compendium/15-governance-and-performance.md#who-does-what-and-how-often).
   2. Have someone other than the author review it against the definition of done. See [docs/playbook/04-stories.md#definition-of-done](../../../../docs/playbook/04-stories.md#definition-of-done).
@@ -264,6 +271,7 @@ Ready to build: yes
   2. Add the role plugin to the one organisation-wide configuration, so every member gets the new version. See [starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member](../../../../starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member).
   3. Write the skill's description so it says which role it is for, because there is no group target on Team. See [starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member](../../../../starter-kit/runbooks/identity-devices-publishing.md#plugins-one-set-for-every-member).
   - Done when: A pilot user in the role sees the skill after the plugin updates, and its description names the role.
+  - Artifact: S2, drafted, engagements/sample-fernhill/personas/account-executive/build/plugin/twin-account-executive/skills/update-the-deal-record-after-a-buyer-writes-or-we-meet
 - [ ] **S-S2.owner-handover** Hand the skill over to its owner (owner: skill-engineer, part A2)
   1. Show the skill owner where the skill lives: its folder in the role plugin, the one source for every runtime. See [starter-kit/templates/skill/README.md#copy-it](../../../../starter-kit/templates/skill/README.md#copy-it).
   2. Show them how to change an instruction in the skill and add an eval case for the change. See [starter-kit/templates/skill/README.md#fill-it-in](../../../../starter-kit/templates/skill/README.md#fill-it-in).

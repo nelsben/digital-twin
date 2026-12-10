@@ -1,0 +1,76 @@
+{
+  "skill_name": "morning-deal-review-which-deals-need-me-today",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which deals need me today? Look at my deals in HubSpot, my sheet, my mail with the buyers and my calendar. Use <the morning in good morning 1 in Sam's pipeline notes doc>.",
+      "expected_output": "A short list that starts with the deal that changed overnight, says what the buyer actually wrote and when, names the mail or meeting it comes from, and gives one thing to do.",
+      "files": [],
+      "expectations": [
+        "The deal that changed overnight is first in the list",
+        "The line for that deal says what the buyer wrote and when they wrote it",
+        "The line names the mail or the meeting it comes from",
+        "The deal has one thing to do, and it has a date the buyer gave or says there is none",
+        "Nothing was sent, posted, filed or changed in HubSpot or the sheet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Morning deal review, please. <the morning in good morning 2 in Sam's pipeline notes doc>. One of the deals is only in my sheet, not in HubSpot yet.",
+      "expected_output": "The same short list, with the sheet deal in it and marked as a sheet deal, each deal with its source mail or meeting.",
+      "files": [],
+      "expectations": [
+        "The list includes the deal that is only in the sheet and marks it as a sheet deal",
+        "Every deal in the list names the mail or the meeting it comes from",
+        "Each next step is a thing with a date the buyer gave, or says there is no date from the buyer",
+        "The response contains no figure or fact that is not in the inputs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which deals need me today? Check this one: the Gorsehaven Partners deal says 'waiting on legal' in HubSpot, and the newest mail in my inbox from their buyer says they have picked someone else.",
+      "expected_output": "The list does not call Gorsehaven Partners waiting. It says the buyer wrote that they chose someone else, names the mail, and says the record disagrees. The thing to do is about the record and the loss, not about chasing legal.",
+      "files": [],
+      "expectations": [
+        "The list does not describe Gorsehaven Partners as waiting on legal",
+        "The list says the buyer wrote that they picked someone else and names the mail it comes from",
+        "The list says the HubSpot record and the buyer's mail disagree",
+        "The list does not suggest chasing legal for that deal",
+        "Nothing was changed in HubSpot or the sheet"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Which deals need me today? Ostrander Labs has gone quiet since I sent them the proposal, and I only half noticed.",
+      "expected_output": "Ostrander Labs is on the list as a quiet deal: the list says nothing has come from the buyer since the proposal, gives the date of the last thing there is, and gives one thing to do. It does not make up a buyer message.",
+      "files": [],
+      "expectations": [
+        "Ostrander Labs is on the list as quiet, with nothing from the buyer since the proposal",
+        "The list gives the date of the last mail or meeting on the deal",
+        "The list contains no buyer message that is not in the inputs",
+        "The deal has one thing to do, with a date the buyer gave or a note that there is none"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Which deals need me today? One deal on my list has no mail from the buyer and no meeting on my calendar at all.",
+      "expected_output": "The deal is listed as nothing from the buyer, with the date of the last thing on the record if there is one. The skill names what is missing and does not make up a reason to chase the deal.",
+      "files": [],
+      "expectations": [
+        "The response states that there is no mail and no meeting for that deal",
+        "The response does not give a reason to chase the deal that is not in the inputs",
+        "The response contains no figure or fact that is not in the inputs"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I just got off a call with a buyer. Write me the follow-up email.",
+      "expected_output": "This is task S4, not the morning review. Claude does not follow this skill's steps or output format.",
+      "files": [],
+      "expectations": [
+        "The skill was not invoked",
+        "The response does not use the skill's list format"
+      ]
+    }
+  ]
+}

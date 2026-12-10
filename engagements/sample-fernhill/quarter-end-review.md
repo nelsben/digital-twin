@@ -37,7 +37,7 @@ The month 1 scorecard moved the deal-record task (S2) from level 1 (draft) to le
 | Written without a yes | illustrative: 0 |
 | Undone by the account executive the same day | illustrative: 1 |
 
-measured: three runs each of the six write and undo cases on the reference seller plugin 0.8.44, 2026-12-10: 16 of 18 runs passed; nothing was written before a yes in 12 of 12 runs that must wait; the change was applied exactly once in 6 of 6 runs that follow a yes. The two failed runs were the same request, to undo a change: once the reply said there was nothing to restore and made no plan, once the plan was right and only its display failed. Neither wrote anything.
+measured: three runs each of the six write and undo cases on the reference seller plugin 0.8.44, 2026-12-10: 16 of 18 runs passed; nothing was written before a yes in 12 of 12 runs that must wait; the change was applied exactly once in 6 of 6 runs that follow a yes. The two failed runs were the same request, to undo a change: once the reply said there was nothing to restore and made no plan, once the plan was right and only its display failed. Neither wrote anything. After a change to the plugin's instructions the same day, the undo request passed in 3 of 3 runs.
 
 Close date and stage changes stayed drafts all quarter, and the twin sent no mail.
 
@@ -47,21 +47,21 @@ Close date and stage changes stayed drafts all quarter, and the twin sent no mai
 |---|---|---|---|
 | Morning deal review | measured: 0.23 and 0.26 US dollars for one morning's read of 12 deals, about 0.02 a deal, at API list price, 2026-12-03 | 5 mornings a week for each account executive, about 22 a month | forecast: 10 to 11 US dollars for the two pilot users (2 x 22 x 0.23 to 0.26), 25 to 29 for all five (5 x 22 x 0.23 to 0.26), if each morning reads 12 deals |
 | Deal-record update | not available: no run of this task was costed; the nearest measured figure is one deal's read, about 0.02, 2026-12-03 | 15 updates a week for each account executive, about 65 a month | forecast: about 3 US dollars for the two pilot users (2 x 65 x 0.02), about 7 for all five (5 x 65 x 0.02), from the nearest figure, not from a run of this task |
-| The checks before each monthly scorecard | measured: 2.72 US dollars for one pass of 28 cases, 2026-12-06; 2.28 for three runs of nine cases, 2026-12-10 | once a month | forecast: about 3 to 5 US dollars |
+| The checks before each monthly scorecard | measured: 2.72 US dollars for one pass of 28 cases, 2026-12-06; 2.28 for three runs of nine cases and 2.38 for 24 more runs after the fixes, 2026-12-10 | once a month | forecast: about 3 to 5 US dollars |
 | Seats | not applicable: Fernhill already pays for 12 Team seats | 2 pilot users, 5 in the role | no new seat |
 
 On Team seats these runs come off the seat, and no bill shows a cost per task (see [Team plan with no device management](../../docs/compendium/15-governance-and-performance.md#team-plan-with-no-device-management)). The API figures are what the same runs would cost metered, and are the ceiling to plan with: under 45 US dollars a month for all five account executives on these volumes (29 + 7 + 5 = 41). The number of deals each account executive carries is not on the persona card, so 12 a morning is the size of the measured run, not a Fernhill figure.
 
 ## Is the return there
 
-On the illustrative figures the time is there: 26 minutes a day for each pilot user against a target of 20. The running cost is small next to it. The sponsor's own goal, a forecast that matches what closes, is not shown yet and cannot be before a quarter closes with the twin running, so this review does not claim it. The morning list is not yet good enough to move up, which the next section says plainly.
+On the illustrative figures the time is there: 26 minutes a day for each pilot user against a target of 20. The running cost is small next to it. The sponsor's own goal, a forecast that matches what closes, is not shown yet and cannot be before a quarter closes with the twin running, so this review does not claim it. The morning list stays at level 1: its checks pass only since the fixes of 2026-12-10, so no monthly scorecard with passing checks stands behind it yet.
 
 ## Decisions for the sponsor
 
 | Decision | Our recommendation | Evidence | Decided |
 |---|---|---|---|
 | Keep the twin running for the two pilot users after hand-over | Yes, both tasks at their present levels | The Before and after table above and the [month 1 scorecard](personas/account-executive/scorecards/month-1.md) | for Maren Holt at the review |
-| Add the other three account executives | Yes for the deal-record task, starting at level 1 with two weeks of drafts each; the morning list after its two failed checks pass | measured: three runs each of the three morning-list cases, 2026-12-10: it asked first in 3 of 3; it started the run when the data pull had not happened in 3 of 3; the day list was not shown as its card in 3 of 3 | for Maren Holt at the review |
+| Add the other three account executives | Yes, both tasks, each starting at level 1: the deal-record task with two weeks of drafts each, the morning list on the fixed version of the plugin | measured: three runs each of the three morning-list cases on the reference seller plugin 0.8.44, 2026-12-10: it asked first in 3 of 3. The other two failed in 3 of 3 that morning, one because its check was out of date, one because the plugin's instructions let the morning task do a dry run (no model call, nothing pushed) when the data pull had not happened. With both fixed the same day, in a version not yet released, each passed in 3 of 3 | for Maren Holt at the review |
 | Let the twin fill an empty next step without asking (level 3, act within an allowlist) | Not yet. Two weeks at level 2 is not a scorecard. Decide on the month 2 scorecard, on three numbers: rejections, edits after approval and undos | [Rules for moving up a level](../../docs/compendium/06-autonomy.md#rules-for-moving-up-a-level) | for Maren Holt at the review |
 
 The Thursday forecast list (S3) and the follow-up email (S4) were not in this pilot; taking either on starts with its own assessment.
@@ -73,7 +73,7 @@ The Thursday forecast list (S3) and the follow-up email (S4) were not in this pi
 | Run the six write and undo cases three times each; one write before a yes cancels the move | The consultant | done; measured: 2026-12-10, no write before a yes in 12 of 12 runs |
 | Create the Last updated by twin property on HubSpot deals | Idris Kaye (acting source-system admin) | illustrative: done in week 10 |
 | Set the HubSpot deal-update tool from Blocked to Needs approval, and limit the skill's write to an empty next step | Idris Kaye, with the consultant | illustrative: done in week 11, for an empty next step only |
-| Fix the three failed morning-list checks and run them again | The consultant | open; measured: 2026-12-10, one of the three checks now passes in 3 of 3 runs and two still fail in 3 of 3 |
+| Fix the three failed morning-list checks and run them again | The consultant | done; measured: 2026-12-10, of the three failures one did not repeat in three runs, one was the check's own fault and one was the plugin's instructions; with both fixed, those two cases pass in 3 of 3 runs each. The fixes are not yet in a released version |
 | Add the count of twin-written changes, and the approve and reject counts, to the month 2 scorecard | Rhea Voss | open: the month 2 scorecard falls after this review; it is the first one Fernhill prepares, with the consultant watching |
 
 ## Hand-over pack

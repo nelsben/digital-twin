@@ -22,6 +22,7 @@ The figures are illustrative. The four tasks add up to 7 hours a week for each a
 | [personas/account-executive/interviews/2026-11-24-account-executive.md](personas/account-executive/interviews/2026-11-24-account-executive.md) | Interview notes: an account executive (S1, S2, S4) | Done |
 | [personas/account-executive/interviews/2026-11-25-account-executive-b.md](personas/account-executive/interviews/2026-11-25-account-executive-b.md) | Interview notes: a second account executive (S3) | Done |
 | [personas/account-executive/interviews/2026-11-25-sales-director.md](personas/account-executive/interviews/2026-11-25-sales-director.md) | Follow-up notes: the sales director (S1, S2, S3) | Done |
+| [personas/account-executive/scorecards/month-1.md](personas/account-executive/scorecards/month-1.md) | The first monthly scorecard: month 1 of the monitor phase, a simulated month | Done; simulated |
 
 The four files below are generated from the card; none is written by hand. Regenerate them with:
 
@@ -36,4 +37,4 @@ python3 partner-kit/plugins/twin-consultant/scripts/twincard/cli.py all engageme
 | [personas/account-executive/backlog.md](personas/account-executive/backlog.md) | The same backlog, readable | Command |
 | [personas/account-executive/dashboard.html](personas/account-executive/dashboard.html) | One self-contained status page | Command |
 
-Not here yet: no `build/` folder, no evals run and no package. The sales director's own work (rolling the team's lists into one forecast) is a second persona, later.
+Not here yet: no `build/` folder, no evals run and no package. The scorecard's measured cells come from runs of the reference seller plugin outside this repo, not from a build of this twin. The sales director's own work (rolling the team's lists into one forecast) is a second persona, later.

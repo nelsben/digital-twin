@@ -23,6 +23,7 @@ The figures are illustrative. The four tasks add up to 7 hours a week for each a
 | [personas/account-executive/interviews/2026-11-25-account-executive-b.md](personas/account-executive/interviews/2026-11-25-account-executive-b.md) | Interview notes: a second account executive (S3) | Done |
 | [personas/account-executive/interviews/2026-11-25-sales-director.md](personas/account-executive/interviews/2026-11-25-sales-director.md) | Follow-up notes: the sales director (S1, S2, S3) | Done |
 | [personas/account-executive/scorecards/month-1.md](personas/account-executive/scorecards/month-1.md) | The first monthly scorecard: month 1 of the monitor phase, a simulated month | Done; simulated |
+| [quarter-end-review.md](quarter-end-review.md) | The quarter-end review for the sponsor: before and after, running cost, three decisions, the hand-over pack; week 13, a simulated quarter end | Done; simulated |
 
 The first four files below are generated from the card; none is written by hand. The last two rows are made by a command and, for the drafted skills, finished by a person. Regenerate the first four with:
 
